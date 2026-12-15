@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+const risks=[
+{id:'R01',name:'Inventaire incomplet ou erroné',why:'Occlusion, emballages inconnus, confusion entre ajout et retrait.',response:'Garder correction manuelle, saisie explicite et seuils d’erreur acceptables.'},
+{id:'R02',name:'Quantité restante mal estimée',why:'Portions entamées et unités variables.',response:'Comparer scan, saisie et pesée sur bacs dédiés; afficher l’incertitude.'},
+{id:'R03',name:'Sécurité alimentaire mal interprétée',why:'Une mesure de température n’est pas représentative à elle seule.',response:'Ne jamais promettre la sécurité sanitaire sans expertise et essais adaptés.'},
+{id:'R04',name:'Données personnelles et images',why:'Habitudes, inventaire, images et comptes du foyer.',response:'Minimisation, contrôle d’accès, conservation limitée et privacy-by-design.'},
+{id:'R05',name:'Conformité sous-estimée',why:'Exigences radio, CEM, électrique, données et produit.',response:'Qualifier les exigences avec des experts; aucune conformité présumée.'},
+{id:'R06',name:'Coûts et approvisionnement',why:'Disponibilité, délais, qualité et obsolescence des composants.',response:'Comparer des offres réelles et des alternatives avant tout achat.'},
+{id:'R07',name:'Viabilité économique fragile',why:'Coût complet, support, retours, cloud ou industrialisation oubliés.',response:'Scénarios bas / central / haut, hypothèses datées et coûts omis explicités.'},
+{id:'R08',name:'Prototype confondu avec le produit',why:'Le banc d’essai peut être interprété comme validation d’un appareil.',response:'Maintenir une séparation explicite et ne pas installer le banc dans un vrai frigo.'},
+];
+---
+<Base title="Risques"><div class="page detail-page"><div class="eyebrow">09 · ANTICIPER, SUIVRE, RÉVISER</div><h1>Réduire les incertitudes<br/>avec des preuves.</h1><p class="intro">Le registre de proposition contient 18 risques. Voici les risques les plus structurants à garder visibles dans l’expérience du site.</p><div class="risk-list">{risks.map((risk)=> <article class="risk-card"><span>{risk.id}</span><div><h2>{risk.name}</h2><p>{risk.why}</p><small>Réponse envisagée · {risk.response}</small></div></article>)}</div><div class="callout-soft"><b>Pas de promesse « risque zéro » :</b> le registre sert à identifier, prioriser, réduire et suivre les risques résiduels. La proposition de registre et ses évaluations restent à vérifier avec les pilotes et les preuves.</div><div class="source-note">Source : `outputs/smart-fridge/livraison/02-pmp-risk-register-proposition.md`, version 1.0 du 15/12/2026. Scores initiaux estimatifs, non décisions d’acceptation.</div></div></Base>

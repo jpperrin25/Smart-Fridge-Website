@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import { stakeholders } from '../data/project';
+---
+<Base title="Parties prenantes"><div class="page detail-page"><div class="eyebrow">08 · ALIGNER LES ATTENTES</div><h1>Les bonnes personnes,<br/>aux bons moments.</h1><p class="intro">La cartographie présente les rôles et les attentes à prendre en compte. Les profils proposés dans la plaquette sont fictifs ; les catégories viennent du cadrage du projet.</p><div class="stakeholder-list">{stakeholders.map((person,i)=><article class="stakeholder-card"><span class="stake-index">{String(i+1).padStart(2,'0')}</span><div><h2>{person.name}</h2><span class="role-pill">{person.role}</span><p><b>Attente</b> {person.expects}</p><p><b>Contribution</b> {person.contributes}</p></div></article>)}</div><div class="source-note">Source : `01-framing/project-framing.md` et plaquette fictive `01-parties-prenantes.html`. Aucune personne réelle ni attribution de rôle n’est impliquée.</div></div></Base>

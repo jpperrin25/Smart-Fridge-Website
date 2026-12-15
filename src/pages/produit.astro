@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import { components } from '../data/project';
+const ideas = components.filter((part)=>part.stage==='Concept produit');
+---
+<Base title="Concept produit"><div class="page detail-page"><div class="eyebrow">03 · EXPLORER LES PISTES</div><h1>Des fonctions à confronter<br/>aux usages.</h1><p class="intro">Ces briques illustrent des possibilités de concept produit. Elles ne constituent ni un périmètre MVP validé, ni des choix techniques arrêtés.</p><div class="idea-grid">{ideas.map((idea,i)=><article class="idea-card"><span class="idea-number">0{i+1}</span><div class="idea-mark">{['◉','▤','◌','⌁','⌗'][i]}</div><h2>{idea.group}</h2><p>{idea.role}</p><small>À vérifier : utilité, fiabilité, simplicité, vie privée et coût.</small></article>)}</div><div class="callout-soft"><b>Une règle de conception à garder :</b> l’automatisation doit rester corrigeable. Les emballages inconnus, les aliments masqués et les quantités partielles demandent un parcours de correction ou une saisie explicite.</div><div class="source-note">Les idées s’appuient sur les notes techniques et les plaquettes exploratoires. Les études utilisateurs restent à réaliser.</div></div></Base>
