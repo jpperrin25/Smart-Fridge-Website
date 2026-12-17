@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "sources": [
+      {
+        "path": "02-plan-de-management/liste-des-ressources.md",
+        "version": "2.2",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "8b230e21173752f05a98449c679b9556123e99955b920f336ce39bb87224540b",
+        "note": ""
+      },
+      {
+        "path": "02-plan-de-management/profils-et-competences.md",
+        "version": "1.2",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "f0ef03cdebf23e84f03a8a6cd9afdc7a30787862f865d05898fbd293edb26ecb",
+        "note": ""
+      },
+      {
+        "path": "02-plan-de-management/gantt.xlsx",
+        "version": "V2.22",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "1c2428bc37b8f60798acdd4f6696082656ffa59e7ed1e8815cacd93e4b842d38",
+        "note": "Source officielle du planning; données de cellule et formules extraites, classeur non modifié."
+      }
+    ]
+  },
+  "planned_team_size": 25,
+  "new_hires_after_favorable_D4": 9,
+  "human_resources_source": "See source documents for role, period, and cost by profile; Gantt owners remain role-based, not named individuals.",
+  "prototype_and_test_resources": [
+    {
+      "item": "existing platform refrigerators",
+      "quantity": 20,
+      "use": "7.4–8.1",
+      "state": "planned"
+    },
+    {
+      "item": "connected module/mechanical prototype kits",
+      "quantity": 22,
+      "use": "7.4",
+      "state": "planned"
+    },
+    {
+      "item": "prototype electronic boards",
+      "quantity": 22,
+      "use": "7.4",
+      "state": "planned"
+    }
+  ],
+  "resource_principle": "Post-D4 resources are conditional; quantities and dates are planning assumptions, not procurement evidence."
+}

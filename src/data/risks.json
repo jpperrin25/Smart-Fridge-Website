@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "source": {
+      "path": "02-plan-de-management/registre-des-risques.md",
+      "version": "2.0",
+      "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+      "sha256": "f33c7cff8892eacd52a9eb02530f913cb3921ebc73fe415d5d01bc6cda26d298",
+      "note": ""
+    },
+    "register_version": "2.0",
+    "count": 7
+  },
+  "scoring": "Score = probability × impact; major >=10, critical >=15 as defined by the register.",
+  "risks": [
+    {
+      "id": "R1",
+      "risk": "La recherche primaire ne confirme pas le besoin sur un segment suffisant",
+      "category": "Marché : adoption",
+      "probability": 3,
+      "impact": 5,
+      "score": 15,
+      "owner_role": "UX researcher",
+      "gantt_links": "2.3, D1, 6.9"
+    },
+    {
+      "id": "R2",
+      "risk": "Le prix et la différenciation ne suffisent pas face aux modèles à caméra et aux applications gratuites",
+      "category": "Marché : prix et concurrence",
+      "probability": 4,
+      "impact": 4,
+      "score": 16,
+      "owner_role": "Product manager",
+      "gantt_links": "2.2, 3.2, D2, 9.1"
+    },
+    {
+      "id": "R3",
+      "risk": "Le coût unitaire des modules connectés dépasse les hypothèses et réduit la marge",
+      "category": "Financier",
+      "probability": 3,
+      "impact": 4,
+      "score": 12,
+      "owner_role": "Acheteur",
+      "gantt_links": "4.2, 6.4, 8.3"
+    },
+    {
+      "id": "R4",
+      "risk": "Les délais de livraison des composants retardent les prototypes ou la présérie",
+      "category": "Approvisionnement",
+      "probability": 4,
+      "impact": 4,
+      "score": 16,
+      "owner_role": "Acheteur",
+      "gantt_links": "6.7, 8.3, 8.4"
+    },
+    {
+      "id": "R5",
+      "risk": "L'inventaire automatique reste en dessous du seuil de fiabilité",
+      "category": "Technique",
+      "probability": 3,
+      "impact": 4,
+      "score": 12,
+      "owner_role": "Architecte IoT",
+      "gantt_links": "4.1, D3, 7.5"
+    },
+    {
+      "id": "R6",
+      "risk": "La certification est retardée ou échoue, notamment sur la cybersécurité et les données",
+      "category": "Réglementaire",
+      "probability": 3,
+      "impact": 5,
+      "score": 15,
+      "owner_role": "Ingénieur conformité",
+      "gantt_links": "4.4, 7.7, 8.1"
+    },
+    {
+      "id": "R7",
+      "risk": "Le recrutement de l'équipe de développement prend plus de 8 semaines",
+      "category": "Ressources",
+      "probability": 3,
+      "impact": 4,
+      "score": 12,
+      "owner_role": "Chef de projet",
+      "gantt_links": "6.1, 7.1 à 7.3"
+    }
+  ],
+  "caveat": "Mitigations are planned treatments; risk closure or zero risk is not claimed."
+}

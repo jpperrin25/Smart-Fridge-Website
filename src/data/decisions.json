@@ -1,0 +1,108 @@
+{
+  "_meta": {
+    "sources": [
+      {
+        "path": "01-cadrage/feuille-de-route.md",
+        "version": "1.2",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "d8030cfc6bfaec3bf41700db880fef36571bb117ab8472c21617cac1d8000f8f",
+        "note": ""
+      },
+      {
+        "path": "02-plan-de-management/gantt.xlsx",
+        "version": "V2.22",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "1c2428bc37b8f60798acdd4f6696082656ffa59e7ed1e8815cacd93e4b842d38",
+        "note": "Source officielle du planning; données de cellule et formules extraites, classeur non modifié."
+      },
+      {
+        "path": "02-plan-de-management/budget.md",
+        "version": "1.2",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "7c33c83e06b4794f9322e8be82172e3fa89f472c868bfaba31246bbd5dbad224",
+        "note": "Montants estimatifs HT; propositions et hypothèses, approbation finale à confirmer."
+      },
+      {
+        "path": "03-communication/communication-executive.md",
+        "version": "1.1",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "3352c516fd401d250da667ff639d9ecff853cbdc100a1029c1fcda5b5c2ce9ff",
+        "note": "Document de demande; non preuve d’approbation par le conseil."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "name": "Désirabilité",
+      "planned_date": "2026-11-19",
+      "wbs": "2.5",
+      "conditions": [
+        "At least 50% of target segment discards expired/forgotten product weekly and half interviewees spontaneously mention forgetting/waste",
+        "At least three Must/Should features judged useful by segment majority",
+        "SOM at least 10,000 units/year"
+      ],
+      "status": "Go conditionnel in official narrative; primary research still open; do not represent as fully validated."
+    },
+    {
+      "id": "D2",
+      "name": "Viabilité",
+      "planned_date": "2026-11-27",
+      "wbs": "3.3",
+      "conditions": [
+        "Unit margin >=15% above equivalent traditional model",
+        "Break-even <=3 years in central scenario",
+        "Price between traditional and connected screen models"
+      ],
+      "status": "Documented as planning gate; underlying firm supplier quotes/costs not evidenced."
+    },
+    {
+      "id": "D3",
+      "name": "Faisabilité",
+      "planned_date": "2026-12-10",
+      "wbs": "4.6",
+      "conditions": [
+        "PoC barcode identification at TRL4; >=90% product identification",
+        "D2 margin holds with supplier-confirmed costs",
+        "At least two qualified suppliers per critical component",
+        "Existing line integration",
+        "No blocking radio cybersecurity or GDPR gap"
+      ],
+      "status": "Gate criteria are specified; Gantt phases 3 and 4 remain at 0%; no implementation/test evidence is inferred."
+    },
+    {
+      "id": "D4",
+      "name": "Go / No-Go conseil",
+      "planned_date": "2026-12-18",
+      "wbs": "5.11",
+      "conditions": [
+        "D1-D3 favorable or remaining conditions dated",
+        "Break-even <=3 years with detailed budget",
+        "Mitigation and owner for each major risk",
+        "Commercial readiness compatible with 10 working-day contingency"
+      ],
+      "status": "Planned; approval is not evidenced by the planning documents."
+    },
+    {
+      "id": "BUDGET-RELEASE",
+      "name": "Déblocage budget",
+      "planned_date": "2026-12-18",
+      "wbs": "5.12",
+      "conditions": [
+        "After D4 decision"
+      ],
+      "status": "Planned milestone; not evidence of funds released."
+    },
+    {
+      "id": "SERIES-COMMITMENT",
+      "name": "Engagement commande série",
+      "planned_date": "2027-03-12",
+      "wbs": "6.8",
+      "conditions": [
+        "WBS 6.4 and 6.9 complete",
+        "Household research conditions and profitability confirmed before commitment"
+      ],
+      "status": "Conditional milestone; no order is evidenced."
+    }
+  ]
+}

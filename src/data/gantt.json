@@ -1,0 +1,1311 @@
+{
+  "_meta": {
+    "source": {
+      "path": "02-plan-de-management/gantt.xlsx",
+      "version": "V2.22",
+      "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+      "sha256": "1c2428bc37b8f60798acdd4f6696082656ffa59e7ed1e8815cacd93e4b842d38",
+      "note": "Source officielle du planning; données de cellule et formules extraites, classeur non modifié."
+    },
+    "extraction": "gantt-extraction.json",
+    "formula_cells": 5678,
+    "formula_errors": 0,
+    "missing_cached_formula_values": 0
+  },
+  "version": "2.22",
+  "period": {
+    "start": "2026-10-26",
+    "planned_end": "2027-12-17"
+  },
+  "total_workload_person_days": 1455.64,
+  "phase_summaries": [
+    {
+      "wbs": "1",
+      "title": "LANCEMENT ET CADRAGE",
+      "start": "2026-10-26",
+      "end": "2026-10-28",
+      "duration_days": 3.0,
+      "charge_jh": 1.64
+    },
+    {
+      "wbs": "2",
+      "title": "RECHERCHE",
+      "start": "2026-10-29",
+      "end": "2026-11-19",
+      "duration_days": 16.0,
+      "charge_jh": 20.5
+    },
+    {
+      "wbs": "3",
+      "title": "IDÉATION ET MODÈLE ÉCONOMIQUE",
+      "start": "2026-11-20",
+      "end": "2026-11-27",
+      "duration_days": 6.0,
+      "charge_jh": 13.5
+    },
+    {
+      "wbs": "4",
+      "title": "ÉTUDE DE FAISABILITÉ",
+      "start": "2026-11-30",
+      "end": "2026-12-10",
+      "duration_days": 9.0,
+      "charge_jh": 26.5
+    },
+    {
+      "wbs": "5",
+      "title": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "duration_days": 6.0,
+      "charge_jh": 8.5
+    },
+    {
+      "wbs": "6",
+      "title": "CONCEPTION DÉTAILLÉE",
+      "start": "2026-12-21",
+      "end": "2027-04-09",
+      "duration_days": 80.0,
+      "charge_jh": 192.0
+    },
+    {
+      "wbs": "7",
+      "title": "DÉVELOPPEMENT",
+      "start": "2027-02-17",
+      "end": "2027-09-24",
+      "duration_days": 158.0,
+      "charge_jh": 690.0
+    },
+    {
+      "wbs": "8",
+      "title": "CERTIFICATION ET INDUSTRIALISATION",
+      "start": "2027-03-15",
+      "end": "2027-10-22",
+      "duration_days": 160.0,
+      "charge_jh": 233.0
+    },
+    {
+      "wbs": "9",
+      "title": "PRÉPARATION DE LA COMMERCIALISATION",
+      "start": "2027-09-27",
+      "end": "2027-12-17",
+      "duration_days": 60.0,
+      "charge_jh": 120.0
+    },
+    {
+      "wbs": "10",
+      "title": "PILOTAGE DU PROJET",
+      "start": "2026-10-26",
+      "end": "2027-12-17",
+      "duration_days": 300.0,
+      "charge_jh": 150.0
+    }
+  ],
+  "tasks": [
+    {
+      "wbs": "1.1",
+      "phase": "LANCEMENT ET CADRAGE",
+      "title": "Réunion de lancement et charte projet",
+      "owner": "Chef de projet",
+      "predecessors": [],
+      "start": "2026-10-26",
+      "end": "2026-10-26",
+      "duration_days": 1.0,
+      "fte": 0.14,
+      "charge_jh": 0.14,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "1.2",
+      "phase": "LANCEMENT ET CADRAGE",
+      "title": "Document de cadrage (document-de-cadrage.md)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "1.1"
+      ],
+      "start": "2026-10-27",
+      "end": "2026-10-27",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "1.3",
+      "phase": "LANCEMENT ET CADRAGE",
+      "title": "Plan de recherche (plan-de-recherche.md)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "1.2"
+      ],
+      "start": "2026-10-27",
+      "end": "2026-10-27",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "1.4",
+      "phase": "LANCEMENT ET CADRAGE",
+      "title": "Feuille de route (feuille-de-route.md)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "1.2",
+        "1.3"
+      ],
+      "start": "2026-10-28",
+      "end": "2026-10-28",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "1.5",
+      "phase": "LANCEMENT ET CADRAGE",
+      "title": "Jalon — Cadrage validé",
+      "owner": "Sponsor",
+      "predecessors": [
+        "1.3",
+        "1.4"
+      ],
+      "start": "2026-10-28",
+      "end": "2026-10-28",
+      "duration_days": 0.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 100.0,
+      "milestone": true
+    },
+    {
+      "wbs": "2.1",
+      "phase": "RECHERCHE",
+      "title": "Étude de marché",
+      "owner": "Analyste marché",
+      "predecessors": [
+        "1.5"
+      ],
+      "start": "2026-10-29",
+      "end": "2026-11-05",
+      "duration_days": 6.0,
+      "fte": 1.0,
+      "charge_jh": 6.0,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "2.2",
+      "phase": "RECHERCHE",
+      "title": "Analyse concurrentielle",
+      "owner": "Analyste marché",
+      "predecessors": [
+        "2.1"
+      ],
+      "start": "2026-11-06",
+      "end": "2026-11-12",
+      "duration_days": 5.0,
+      "fte": 0.5,
+      "charge_jh": 2.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "2.3",
+      "phase": "RECHERCHE",
+      "title": "Recherche utilisateur",
+      "owner": "UX researcher",
+      "predecessors": [
+        "2.1"
+      ],
+      "start": "2026-11-06",
+      "end": "2026-11-17",
+      "duration_days": 8.0,
+      "fte": 1.0,
+      "charge_jh": 8.0,
+      "percent_complete": 10.0,
+      "milestone": false
+    },
+    {
+      "wbs": "2.4",
+      "phase": "RECHERCHE",
+      "title": "Synthèse de recherche et opportunités (synthese-de-recherche.md)",
+      "owner": "UX researcher, Analyste marché",
+      "predecessors": [
+        "2.2",
+        "2.3"
+      ],
+      "start": "2026-11-18",
+      "end": "2026-11-19",
+      "duration_days": 2.0,
+      "fte": 2.0,
+      "charge_jh": 4.0,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "2.5",
+      "phase": "RECHERCHE",
+      "title": "D1 — Décision désirabilité",
+      "owner": "Sponsor",
+      "predecessors": [
+        "2.4"
+      ],
+      "start": "2026-11-19",
+      "end": "2026-11-19",
+      "duration_days": 0.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 100.0,
+      "milestone": true
+    },
+    {
+      "wbs": "3.1",
+      "phase": "IDÉATION ET MODÈLE ÉCONOMIQUE",
+      "title": "Ateliers d'idéation",
+      "owner": "UX/UI designer, Product manager, UX researcher",
+      "predecessors": [
+        "2.5"
+      ],
+      "start": "2026-11-20",
+      "end": "2026-11-24",
+      "duration_days": 3.0,
+      "fte": 3.0,
+      "charge_jh": 9.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "3.2",
+      "phase": "IDÉATION ET MODÈLE ÉCONOMIQUE",
+      "title": "Proposition de valeur et modèle économique",
+      "owner": "Product manager, Analyste marché",
+      "predecessors": [
+        "3.1"
+      ],
+      "start": "2026-11-25",
+      "end": "2026-11-27",
+      "duration_days": 3.0,
+      "fte": 1.5,
+      "charge_jh": 4.5,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "3.3",
+      "phase": "IDÉATION ET MODÈLE ÉCONOMIQUE",
+      "title": "D2 — Décision viabilité",
+      "owner": "Sponsor",
+      "predecessors": [
+        "3.2"
+      ],
+      "start": "2026-11-27",
+      "end": "2026-11-27",
+      "duration_days": 0.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 0.0,
+      "milestone": true
+    },
+    {
+      "wbs": "4.1",
+      "phase": "ÉTUDE DE FAISABILITÉ",
+      "title": "Étude technique et preuve de concept (banc d'essai)",
+      "owner": "Architecte IoT, Ingénieur électronique",
+      "predecessors": [
+        "3.3"
+      ],
+      "start": "2026-11-30",
+      "end": "2026-12-08",
+      "duration_days": 7.0,
+      "fte": 2.0,
+      "charge_jh": 14.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "4.2",
+      "phase": "ÉTUDE DE FAISABILITÉ",
+      "title": "Consultation des fournisseurs de composants",
+      "owner": "Acheteur",
+      "predecessors": [
+        "3.3"
+      ],
+      "start": "2026-11-30",
+      "end": "2026-12-04",
+      "duration_days": 5.0,
+      "fte": 0.5,
+      "charge_jh": 2.5,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "4.3",
+      "phase": "ÉTUDE DE FAISABILITÉ",
+      "title": "Audit de la capacité industrielle et du support après-vente",
+      "owner": "Ingénieur industrialisation",
+      "predecessors": [
+        "3.3"
+      ],
+      "start": "2026-11-30",
+      "end": "2026-12-03",
+      "duration_days": 4.0,
+      "fte": 1.0,
+      "charge_jh": 4.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "4.4",
+      "phase": "ÉTUDE DE FAISABILITÉ",
+      "title": "Analyse sécurité et conformité RGPD",
+      "owner": "Expert cybersécurité",
+      "predecessors": [
+        "3.3"
+      ],
+      "start": "2026-11-30",
+      "end": "2026-12-03",
+      "duration_days": 4.0,
+      "fte": 1.0,
+      "charge_jh": 4.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "4.5",
+      "phase": "ÉTUDE DE FAISABILITÉ",
+      "title": "Rapport de faisabilité",
+      "owner": "Architecte IoT",
+      "predecessors": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "start": "2026-12-09",
+      "end": "2026-12-10",
+      "duration_days": 2.0,
+      "fte": 1.0,
+      "charge_jh": 2.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "4.6",
+      "phase": "ÉTUDE DE FAISABILITÉ",
+      "title": "D3 — Décision faisabilité",
+      "owner": "Sponsor",
+      "predecessors": [
+        "4.5"
+      ],
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "duration_days": 0.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 0.0,
+      "milestone": true
+    },
+    {
+      "wbs": "5.1",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Cahier des charges fonctionnel et périmètre du MVP",
+      "owner": "Product manager, Architecte IoT",
+      "predecessors": [
+        "4.6"
+      ],
+      "start": "2026-12-11",
+      "end": "2026-12-14",
+      "duration_days": 2.0,
+      "fte": 1.5,
+      "charge_jh": 3.0,
+      "percent_complete": 20.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.2",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Diagramme de Gantt mis à jour (gantt.xlsx)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "5.1"
+      ],
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.3",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Profils et compétences (profils-et-competences.md)",
+      "owner": "Product manager",
+      "predecessors": [
+        "5.1"
+      ],
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.4",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Liste des ressources (liste-des-ressources.md)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "5.1"
+      ],
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.5",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Registre des risques (registre-des-risques.md)",
+      "owner": "Product manager",
+      "predecessors": [
+        "5.1"
+      ],
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.6",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Proposition de budget (budget.md)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "5.3",
+        "5.4",
+        "5.5"
+      ],
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "duration_days": 1.0,
+      "fte": 1.0,
+      "charge_jh": 1.0,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.7",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Document maître du PMP (pmp-maitre.md)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "5.2",
+        "5.5",
+        "5.6"
+      ],
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "duration_days": 1.0,
+      "fte": 1.0,
+      "charge_jh": 1.0,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.8",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Communication interne à l'équipe projet (communication-interne.md)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "5.7"
+      ],
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.9",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Communication exécutive : demande de budget au conseil (communication-executive.md)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "5.7"
+      ],
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 100.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.10",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Revue qualité des livrables (cohérence, critères d'acceptation)",
+      "owner": "Product manager",
+      "predecessors": [
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6"
+      ],
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "duration_days": 1.0,
+      "fte": 0.5,
+      "charge_jh": 0.5,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "5.11",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "D4 — Décision go / no-go",
+      "owner": "Conseil d'administration",
+      "predecessors": [
+        "5.8",
+        "5.9",
+        "5.10"
+      ],
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "duration_days": 0.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 0.0,
+      "milestone": true
+    },
+    {
+      "wbs": "5.12",
+      "phase": "PLAN DE MANAGEMENT DE PROJET ET DÉCISION",
+      "title": "Jalon — Déblocage du budget",
+      "owner": "Conseil d'administration",
+      "predecessors": [
+        "5.11"
+      ],
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "duration_days": 0.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 0.0,
+      "milestone": true
+    },
+    {
+      "wbs": "6.1",
+      "phase": "CONCEPTION DÉTAILLÉE",
+      "title": "Constitution de l'équipe de développement",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "5.12"
+      ],
+      "start": "2026-12-21",
+      "end": "2027-02-12",
+      "duration_days": 40.0,
+      "fte": 0.5,
+      "charge_jh": 20.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "6.2",
+      "phase": "CONCEPTION DÉTAILLÉE",
+      "title": "Architecture système (matériel, firmware, cloud, application)",
+      "owner": "Architecte IoT",
+      "predecessors": [
+        "5.12"
+      ],
+      "start": "2026-12-21",
+      "end": "2027-01-15",
+      "duration_days": 20.0,
+      "fte": 1.0,
+      "charge_jh": 20.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "6.3",
+      "phase": "CONCEPTION DÉTAILLÉE",
+      "title": "Design UX/UI de l'application",
+      "owner": "UX/UI designer",
+      "predecessors": [
+        "5.12"
+      ],
+      "start": "2026-12-21",
+      "end": "2027-01-29",
+      "duration_days": 30.0,
+      "fte": 1.0,
+      "charge_jh": 30.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "6.4",
+      "phase": "CONCEPTION DÉTAILLÉE",
+      "title": "Conception électronique et intégration mécanique",
+      "owner": "Ingénieur électronique",
+      "predecessors": [
+        "6.2"
+      ],
+      "start": "2027-01-18",
+      "end": "2027-03-12",
+      "duration_days": 40.0,
+      "fte": 2.0,
+      "charge_jh": 80.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "6.5",
+      "phase": "CONCEPTION DÉTAILLÉE",
+      "title": "Communication interne : lancement du développement",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "6.1"
+      ],
+      "start": "2027-02-15",
+      "end": "2027-02-16",
+      "duration_days": 2.0,
+      "fte": 1.0,
+      "charge_jh": 2.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "6.6",
+      "phase": "CONCEPTION DÉTAILLÉE",
+      "title": "Mise en place des environnements de développement et de l'infrastructure cloud",
+      "owner": "Architecte IoT",
+      "predecessors": [
+        "6.2"
+      ],
+      "start": "2027-01-18",
+      "end": "2027-01-29",
+      "duration_days": 10.0,
+      "fte": 0.5,
+      "charge_jh": 5.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "6.7",
+      "phase": "CONCEPTION DÉTAILLÉE",
+      "title": "Commande et réception des composants des prototypes",
+      "owner": "Acheteur",
+      "predecessors": [
+        "6.4"
+      ],
+      "start": "2027-03-15",
+      "end": "2027-04-09",
+      "duration_days": 20.0,
+      "fte": 0.25,
+      "charge_jh": 5.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "6.8",
+      "phase": "CONCEPTION DÉTAILLÉE",
+      "title": "Jalon — Engagement de la commande de série",
+      "owner": "Sponsor",
+      "predecessors": [
+        "6.4",
+        "6.9"
+      ],
+      "start": "2027-03-12",
+      "end": "2027-03-12",
+      "duration_days": 0.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 0.0,
+      "milestone": true
+    },
+    {
+      "wbs": "6.9",
+      "phase": "CONCEPTION DÉTAILLÉE",
+      "title": "Levée des conditions de D1 et D2 : recherche auprès des foyers et rentabilité confirmée",
+      "owner": "UX researcher, Analyste marché",
+      "predecessors": [
+        "6.2"
+      ],
+      "start": "2027-01-18",
+      "end": "2027-02-05",
+      "duration_days": 15.0,
+      "fte": 2.0,
+      "charge_jh": 30.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "7.1",
+      "phase": "DÉVELOPPEMENT",
+      "title": "Firmware embarqué",
+      "owner": "Développeur embarqué",
+      "predecessors": [
+        "6.4",
+        "6.5",
+        "6.6"
+      ],
+      "start": "2027-03-15",
+      "end": "2027-07-02",
+      "duration_days": 80.0,
+      "fte": 2.0,
+      "charge_jh": 160.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "7.2",
+      "phase": "DÉVELOPPEMENT",
+      "title": "Backend cloud et API",
+      "owner": "Développeur backend",
+      "predecessors": [
+        "6.2",
+        "6.5",
+        "6.6"
+      ],
+      "start": "2027-02-17",
+      "end": "2027-06-08",
+      "duration_days": 80.0,
+      "fte": 2.0,
+      "charge_jh": 160.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "7.3",
+      "phase": "DÉVELOPPEMENT",
+      "title": "Application mobile",
+      "owner": "Développeur mobile",
+      "predecessors": [
+        "6.3",
+        "6.5",
+        "6.6"
+      ],
+      "start": "2027-02-17",
+      "end": "2027-06-08",
+      "duration_days": 80.0,
+      "fte": 2.0,
+      "charge_jh": 160.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "7.4",
+      "phase": "DÉVELOPPEMENT",
+      "title": "Prototypes physiques",
+      "owner": "Ingénieur électronique",
+      "predecessors": [
+        "6.7"
+      ],
+      "start": "2027-04-12",
+      "end": "2027-06-04",
+      "duration_days": 40.0,
+      "fte": 2.0,
+      "charge_jh": 80.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "7.5",
+      "phase": "DÉVELOPPEMENT",
+      "title": "Intégration et tests système",
+      "owner": "Ingénieur QA",
+      "predecessors": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4"
+      ],
+      "start": "2027-07-05",
+      "end": "2027-08-13",
+      "duration_days": 30.0,
+      "fte": 3.0,
+      "charge_jh": 90.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "7.6",
+      "phase": "DÉVELOPPEMENT",
+      "title": "Tests utilisateurs en bêta",
+      "owner": "UX researcher",
+      "predecessors": [
+        "7.5"
+      ],
+      "start": "2027-08-16",
+      "end": "2027-09-24",
+      "duration_days": 30.0,
+      "fte": 1.0,
+      "charge_jh": 30.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "7.7",
+      "phase": "DÉVELOPPEMENT",
+      "title": "Audit de sécurité avant certification",
+      "owner": "Expert cybersécurité",
+      "predecessors": [
+        "7.5 (fin à fin)"
+      ],
+      "start": "2027-08-02",
+      "end": "2027-08-13",
+      "duration_days": 10.0,
+      "fte": 1.0,
+      "charge_jh": 10.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "8.1",
+      "phase": "CERTIFICATION ET INDUSTRIALISATION",
+      "title": "Certifications (CE, équipements radio, sécurité électrique)",
+      "owner": "Ingénieur conformité",
+      "predecessors": [
+        "7.5",
+        "7.7"
+      ],
+      "start": "2027-08-16",
+      "end": "2027-10-08",
+      "duration_days": 40.0,
+      "fte": 1.0,
+      "charge_jh": 40.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "8.2",
+      "phase": "CERTIFICATION ET INDUSTRIALISATION",
+      "title": "Adaptation de la ligne de production et outillage",
+      "owner": "Ingénieur industrialisation",
+      "predecessors": [
+        "7.4"
+      ],
+      "start": "2027-06-07",
+      "end": "2027-08-27",
+      "duration_days": 60.0,
+      "fte": 2.0,
+      "charge_jh": 120.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "8.3",
+      "phase": "CERTIFICATION ET INDUSTRIALISATION",
+      "title": "Commande et réception des composants de présérie et de série initiale",
+      "owner": "Acheteur",
+      "predecessors": [
+        "6.8"
+      ],
+      "start": "2027-03-15",
+      "end": "2027-09-10",
+      "duration_days": 130.0,
+      "fte": 0.1,
+      "charge_jh": 13.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "8.4",
+      "phase": "CERTIFICATION ET INDUSTRIALISATION",
+      "title": "Présérie",
+      "owner": "Ingénieur industrialisation",
+      "predecessors": [
+        "8.2",
+        "8.3",
+        "7.6"
+      ],
+      "start": "2027-09-27",
+      "end": "2027-10-22",
+      "duration_days": 20.0,
+      "fte": 3.0,
+      "charge_jh": 60.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "8.5",
+      "phase": "CERTIFICATION ET INDUSTRIALISATION",
+      "title": "Jalon — Prêt pour la production",
+      "owner": "Sponsor",
+      "predecessors": [
+        "8.1",
+        "8.4"
+      ],
+      "start": "2027-10-22",
+      "end": "2027-10-22",
+      "duration_days": 0.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 0.0,
+      "milestone": true
+    },
+    {
+      "wbs": "9.1",
+      "phase": "PRÉPARATION DE LA COMMERCIALISATION",
+      "title": "Stratégie de lancement (prix, canaux, marketing)",
+      "owner": "Responsable marketing",
+      "predecessors": [
+        "7.6"
+      ],
+      "start": "2027-09-27",
+      "end": "2027-11-19",
+      "duration_days": 40.0,
+      "fte": 1.0,
+      "charge_jh": 40.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "9.2",
+      "phase": "PRÉPARATION DE LA COMMERCIALISATION",
+      "title": "Formation du service après-vente et du support",
+      "owner": "Responsable support",
+      "predecessors": [
+        "8.4"
+      ],
+      "start": "2027-10-25",
+      "end": "2027-11-19",
+      "duration_days": 20.0,
+      "fte": 1.0,
+      "charge_jh": 20.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "9.3",
+      "phase": "PRÉPARATION DE LA COMMERCIALISATION",
+      "title": "Production série initiale et logistique",
+      "owner": "Ingénieur industrialisation",
+      "predecessors": [
+        "8.5"
+      ],
+      "start": "2027-10-25",
+      "end": "2027-12-03",
+      "duration_days": 30.0,
+      "fte": 2.0,
+      "charge_jh": 60.0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "9.4",
+      "phase": "PRÉPARATION DE LA COMMERCIALISATION",
+      "title": "Réserve pour imprévus (marge de planning)",
+      "owner": "Chef de projet",
+      "predecessors": [
+        "9.1",
+        "9.2",
+        "9.3"
+      ],
+      "start": "2027-12-06",
+      "end": "2027-12-17",
+      "duration_days": 10.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 0.0,
+      "milestone": false
+    },
+    {
+      "wbs": "9.5",
+      "phase": "PRÉPARATION DE LA COMMERCIALISATION",
+      "title": "Jalon — Prêt à commercialiser",
+      "owner": "Sponsor",
+      "predecessors": [
+        "9.4"
+      ],
+      "start": "2027-12-17",
+      "end": "2027-12-17",
+      "duration_days": 0.0,
+      "fte": null,
+      "charge_jh": 0,
+      "percent_complete": 0.0,
+      "milestone": true
+    },
+    {
+      "wbs": "10.1",
+      "phase": "PILOTAGE DU PROJET",
+      "title": "Suivi, comités de pilotage, revue des risques et mise à jour du PMP",
+      "owner": "Chef de projet",
+      "predecessors": [],
+      "start": "2026-10-26",
+      "end": "2027-12-17",
+      "duration_days": 300.0,
+      "fte": 0.5,
+      "charge_jh": 150.0,
+      "percent_complete": 13.0,
+      "milestone": false
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "HP-01",
+      "domain": "Calendrier",
+      "text": "Le projet démarre le lundi 26 octobre 2026. La date est modifiable dans la cellule C4 de l'onglet Gantt ; toutes les dates se recalculent."
+    },
+    {
+      "id": "HP-02",
+      "domain": "Calendrier",
+      "text": "Les durées sont exprimées en jours ouvrés (5 jours par semaine). Les jours fériés et les congés ne sont pas déduits dans cette version."
+    },
+    {
+      "id": "HP-03",
+      "domain": "Séquencement",
+      "text": "Chaque tâche démarre le jour ouvré suivant la fin de son dernier prédécesseur. Un jalon a lieu le jour de fin de son dernier prédécesseur. Exception : deux tâches d'une demi-journée confiées à la même personne s'enchaînent dans la même journée (document de cadrage 1.2 puis plan de recherche 1.3)."
+    },
+    {
+      "id": "HP-04",
+      "domain": "Séquencement",
+      "text": "Les points de décision D1 à D4 sont supposés favorables. Une décision défavorable entraîne un retour à une étape antérieure, décrit dans la feuille de route, et une révision du planning."
+    },
+    {
+      "id": "HP-05",
+      "domain": "Séquencement",
+      "text": "Un seul analyste marché est mobilisé pour limiter les ressources. L'analyse concurrentielle démarre après l'étude de marché et se déroule en parallèle de la recherche utilisateur, qui attend les segments prioritaires issus de l'étude de marché."
+    },
+    {
+      "id": "HP-06",
+      "domain": "Séquencement",
+      "text": "Les quatre volets de l'étude de faisabilité (technique, fournisseurs, industriel, sécurité et RGPD) se déroulent en parallèle."
+    },
+    {
+      "id": "HP-07",
+      "domain": "Séquencement",
+      "text": "Le firmware, le backend et l'application mobile sont développés en parallèle, en sprints de deux semaines, pendant environ 16 semaines."
+    },
+    {
+      "id": "HP-08",
+      "domain": "Effectifs",
+      "text": "ETP signifie « équivalent temps plein ». La charge d'une tâche est égale à sa durée multipliée par son ETP."
+    },
+    {
+      "id": "HP-09",
+      "domain": "Effectifs",
+      "text": "Le chef de projet est mobilisé à temps plein sur toute la durée du projet. Le pilotage (tâche 10.1) en occupe en moyenne la moitié, soit 0,5 ETP ; l'autre moitié est consacrée à ses tâches de production (documents, recrutement, communications). Les jours où ces tâches demandent davantage, le temps de pilotage est réduit d'autant."
+    },
+    {
+      "id": "HP-10",
+      "domain": "Ressources",
+      "text": "Le recrutement ou la contractualisation de l'équipe de développement prend 8 semaines après la décision go / no-go. Il concerne les développeurs (embarqué, backend, mobile) et les ingénieurs QA. Les profils mobilisés avant la décision go / no-go et les profils de conception (architecte IoT, UX/UI designer, ingénieurs électroniques) sont déjà présents dans l'entreprise."
+    },
+    {
+      "id": "HP-11",
+      "domain": "Ressources",
+      "text": "Les certifications sont réalisées par un laboratoire externe, en 8 semaines, sous réserve de sa disponibilité."
+    },
+    {
+      "id": "HP-12",
+      "domain": "Périmètre",
+      "text": "Le réfrigérateur s'appuie sur une plateforme frigorifique existante de l'entreprise. Seuls les modules connectés (électronique, capteurs, logiciel) sont conçus."
+    },
+    {
+      "id": "HP-13",
+      "domain": "Effectifs",
+      "text": "Une journée de travail compte 7 heures. Une tâche plus courte qu'une journée occupe 1 jour ouvré dans la frise, et son ETP est réduit pour que la charge corresponde au temps réellement passé (exemple : réunion de 1 h = 0,14 ETP sur 1 jour, soit 0,14 j/h)."
+    },
+    {
+      "id": "HP-14",
+      "domain": "Calendrier",
+      "text": "La décision go / no-go (D4) est fixée au 18/12/2026 et ne peut pas être décalée. Les durées des phases 2 à 5 sont donc contraintes. Un panel externe recrute les participants aux entretiens et diffuse le questionnaire en ligne, ce qui ramène la collecte des réponses à quelques jours. L'analyse concurrentielle s'appuie sur des sources publiques déjà disponibles : fiches produits, avis clients publiés et études sectorielles. La consultation des fournisseurs porte sur les fournisseurs déjà référencés par l'entreprise. Le modèle économique repose sur une première estimation de rentabilité, affinée après la décision go / no-go."
+    },
+    {
+      "id": "HP-15",
+      "domain": "Effectifs",
+      "text": "Lorsqu'une tâche indique un seul profil avec un ETP supérieur à 1, plusieurs personnes de ce profil y travaillent. Par exemple, 2 ETP sur « Développeur backend » correspondent à deux développeurs backend à temps plein."
+    },
+    {
+      "id": "HP-16",
+      "domain": "Calendrier",
+      "text": "Une réserve de 10 jours ouvrés (tâche 9.4) précède le jalon « Prêt à commercialiser ». Elle absorbe les retards identifiés dans le registre des risques (livraison des composants, certification, présérie) et ne porte aucune charge."
+    },
+    {
+      "id": "HP-17",
+      "domain": "Séquencement",
+      "text": "Un point de décision peut être pris sous condition lorsque les données sont partielles. La phase suivante démarre, et la décision est réexaminée dès que les résultats manquants sont disponibles. D1 est prise sous cette forme : la synthèse de recherche repose sur la recherche documentaire, la recherche primaire (2.3) reste à mener."
+    },
+    {
+      "id": "HP-18",
+      "domain": "Séquencement",
+      "text": "Les phases 3 (idéation et modèle économique) et 4 (étude de faisabilité) sont planifiées mais ne sont pas exécutées : leurs étapes, méthodes et seuils de décision sont décrits dans la feuille de route. Les documents de la phase 5 sont rédigés en parallèle, à partir des hypothèses du document de cadrage, afin de maintenir la décision go / no-go au 18/12/2026 (HP-14). D2 et D3 restent à prendre."
+    },
+    {
+      "id": "HP-19",
+      "domain": "Séquencement",
+      "text": "L'audit de sécurité avant certification (7.7) se déroule pendant les deux dernières semaines des tests système (7.5) et se termine le même jour : il porte sur le système intégré sans retarder la certification (8.1), qui dépend des deux tâches. Sa durée de 10 jours ouvrés est une proposition de l'équipe."
+    },
+    {
+      "id": "HP-20",
+      "domain": "Ressources",
+      "text": "Les composants de présérie et de série initiale (8.3) sont commandés dès la validation de la nomenclature (6.4), avec un délai de 26 semaines (130 jours ouvrés), conforme aux délais du marché pour les microcontrôleurs et les capteurs (Avnet Silica, 3e trimestre 2026). Le suivi de commande occupe 0,1 ETP de l'acheteur, soit environ une demi-journée par semaine (proposition de l'équipe). Les composants des prototypes (6.7, 22 kits) sont achetés en petites quantités sur le stock des distributeurs, ce qui maintient le délai de 4 semaines ; cette hypothèse est suivie dans le registre des risques (R4)."
+    },
+    {
+      "id": "HP-21",
+      "domain": "Budget",
+      "text": "Le budget est débloqué par le conseil d'administration à la décision go / no-go (jalon 5.12, 18/12/2026) ; les tâches de la phase 6 n'engagent aucune dépense avant ce jalon. La commande des composants de présérie et de série initiale (93 500 € dont 85 000 € de stock, voir le budget) est engagée par le sponsor à la validation de la nomenclature (jalon 6.8, 12/03/2027)."
+    },
+    {
+      "id": "HP-22",
+      "domain": "Séquencement",
+      "text": "Les conditions des décisions D1 et D2 sont levées avant l'engagement de la commande de série (jalon 6.8) par la tâche 6.9 : recherche auprès des foyers (entretiens et questionnaire, collecte par un panel externe), puis calcul de la marge et du point mort à partir de la nomenclature préliminaire issue de l'architecture (6.2) et des offres fournisseurs. Sa durée de 15 jours ouvrés reprend celles des tâches 2.3 (8 jours), 2.4 (2 jours) et 3.2 (3 jours), plus 2 jours de revue par le sponsor (proposition de l'équipe). Si une condition n'est pas remplie, la commande de série n'est pas engagée et le projet est présenté de nouveau au conseil."
+    }
+  ],
+  "version_history": [
+    {
+      "version": "1.0",
+      "date": "2026-11-26",
+      "change": "Version initiale : phases, tâches, dépendances, points de décision et hypothèses de durée et d'effectifs."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-11-29",
+      "change": "Date de début du projet fixée au 26/10/2026 (au lieu du 04/01/2027). L'ensemble du planning est décalé en conséquence."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-11-29",
+      "change": "Décision go / no-go (D4) fixée au 20/12/2026. Durées des tâches 1.1 à 5.3 réduites pour que les phases 1 à 5 tiennent entre le 26/10 et le 18/12/2026 ; les phases suivantes démarrent le 21/12/2026."
+    },
+    {
+      "version": "1.3",
+      "date": "2026-11-29",
+      "change": "Frise passée de la semaine au jour : une colonne par jour, week-ends grisés, numéros de semaine et mois en en-tête."
+    },
+    {
+      "version": "1.4",
+      "date": "2026-11-29",
+      "change": "Suppression de la tâche « Cartographie des parties prenantes et matrice RACI ». Ajout d'une tâche par document livrable (cadrage, plan de recherche, feuille de route, Gantt, profils, ressources, budget, risques, PMP maître, communications interne et exécutive). La phase 5 devient « Plan de management de projet et décision »."
+    },
+    {
+      "version": "2.1",
+      "date": "2026-12-15",
+      "change": "Charge de la phase 1 ajustée au temps réel : réunion de lancement 1 h (0,14 ETP), document de cadrage, plan de recherche et feuille de route une demi-journée chacun (0,5 ETP). Durées et dates inchangées. Ajout de l'hypothèse HP-13."
+    },
+    {
+      "version": "2.2",
+      "date": "2026-12-15",
+      "change": "Phase 1 alignée sur le déroulé réel : document de cadrage (1.2) et plan de recherche (1.3) réalisés le même jour (27/10), feuille de route (1.4) le jour suivant (28/10), après 1.2 et 1.3. Dates des phases suivantes inchangées. Exception ajoutée à l'hypothèse HP-03."
+    },
+    {
+      "version": "2.3",
+      "date": "2026-12-15",
+      "change": "Week-ends exclus de la frise : les barres des tâches et des phases ne colorent plus les samedis et dimanches. Décision go / no-go (D4) déplacée du dimanche 20/12 au vendredi 18/12/2026, jour de fin des communications interne et exécutive (hypothèse HP-03). Dates des phases suivantes inchangées."
+    },
+    {
+      "version": "2.4",
+      "date": "2026-12-15",
+      "change": "Analyse concurrentielle (2.2) placée après l'étude de marché (2.1) et en parallèle de la recherche utilisateur (2.3), afin qu'un seul analyste marché soit mobilisé sans dépasser 1 ETP. Charge, durées et dates des jalons inchangées. Hypothèse HP-05 mise à jour."
+    },
+    {
+      "version": "2.5",
+      "date": "2026-12-15",
+      "change": "Ajout de l'hypothèse HP-14 : date de la décision go / no-go fixe et conditions qui permettent de tenir les durées de la phase de recherche (panel externe, sources publiques)."
+    },
+    {
+      "version": "2.6",
+      "date": "2026-12-15",
+      "change": "Synthèse de recherche (2.4) : l'analyste marché est ajouté comme second responsable aux côtés de l'UX researcher, pour correspondre aux 2 ETP de la tâche. Dates inchangées."
+    },
+    {
+      "version": "2.7",
+      "date": "2026-12-15",
+      "change": "Phase 3 : tâche 3.1 renommée « Ateliers d'idéation » (alignée sur la feuille de route) et ramenée à 3 ETP (UX/UI designer, product manager, UX researcher) ; analyste marché ajouté à la tâche 3.2 aux côtés du product manager. Hypothèse HP-14 étendue aux phases 2 à 5. Dates inchangées."
+    },
+    {
+      "version": "2.8",
+      "date": "2026-12-15",
+      "change": "Phase 4 : tâche 4.1 renommée « Étude technique et preuve de concept (banc d'essai) », ingénieur électronique ajouté aux côtés de l'architecte IoT (2 ETP) ; tâche 4.3 étendue au support après-vente, conformément à l'étape 7 de la feuille de route. Hypothèse HP-14 complétée (fournisseurs déjà référencés). Dates inchangées."
+    },
+    {
+      "version": "2.9",
+      "date": "2026-12-15",
+      "change": "Phase 5 : charge du chef de projet ramenée à 1 ETP par jour. Profils et compétences (5.3) et registre des risques (5.5) confiés au product manager ; tâches de rédaction à 0,5 ETP. Le budget (5.6) dépend désormais aussi du registre des risques. Ajout de la tâche 5.10 « Revue qualité des livrables » ; la décision go / no-go devient 5.11 et reste au 18/12/2026. Tâche 10.1 étendue à la revue des risques."
+    },
+    {
+      "version": "2.10",
+      "date": "2026-12-15",
+      "change": "Pilotage du projet (10.1) ramené à 0,5 ETP pour supprimer la double affectation du chef de projet avec ses tâches de production. Hypothèse HP-09 mise à jour. Dates inchangées."
+    },
+    {
+      "version": "2.11",
+      "date": "2026-12-15",
+      "change": "Ajout des tâches 6.6 « Mise en place des environnements de développement et de l'infrastructure cloud » et 6.7 « Commande et réception des composants des prototypes » ; les tâches 7.1 à 7.3 dépendent de 6.6 et les prototypes (7.4) de 6.7. Ajout d'une réserve pour imprévus de 10 jours (9.4) avant le jalon « Prêt à commercialiser », devenu 9.5 : fin du projet décalée au 17/12/2027. Architecte IoT ajouté à la tâche 5.1. Hypothèse HP-10 précisée, hypothèses HP-15 et HP-16 ajoutées."
+    },
+    {
+      "version": "2.12",
+      "date": "2026-12-15",
+      "change": "Ajout de la tâche 8.3 « Commande et réception des composants de présérie et de série initiale » (acheteur, 60 jours ouvrés de délai fournisseur) ; la présérie devient 8.4 et dépend de 8.3, le jalon « Prêt pour la production » devient 8.5. Dates des jalons inchangées."
+    },
+    {
+      "version": "2.13",
+      "date": "2026-12-15",
+      "change": "Noms de fichiers des livrables alignés sur l'arborescence en français ; nom du fichier livrable ajouté aux tâches 2.4 (synthese-de-recherche.md), 3.2 (proposition-de-valeur.md) et 4.5 (rapport-de-faisabilite.md)."
+    },
+    {
+      "version": "2.14",
+      "date": "2026-12-15",
+      "change": "Mise à jour du % réalisé de toutes les tâches au 15/12/2026, d'après l'état des livrables. Les tâches 5.5 à 5.9 sont estimées à 80 % en attente de la revue qualité (5.10). Phases 6 à 9 à 0 % (conditionnées à la décision go / no-go)."
+    },
+    {
+      "version": "2.15",
+      "date": "2026-12-15",
+      "change": "% réalisé ajusté après relecture : 4.1 à 20 % (essais du banc non exécutés), 5.5 à 80 %, 5.6 à 30 % (aucun montant chiffré), 5.7 à 80 %, 5.8 à 70 %, 5.9 à 40 % (pas de demande de budget chiffrée)."
+    },
+    {
+      "version": "2.16",
+      "date": "2026-12-16",
+      "change": "D1 (2.5) enregistrée comme go conditionnel et passée à 100 % : décision prise à partir de la recherche documentaire (synthese-de-recherche.md v1.2), la recherche primaire (2.3) restant à mener. Ajout de l'hypothèse HP-17. Dates inchangées."
+    },
+    {
+      "version": "2.17",
+      "date": "2026-12-16",
+      "change": "Phases 3 et 4 non exécutées : % réalisé des tâches 3.1, 3.2 et 4.1 à 4.5 ramené à 0 %. Documents proposition-de-valeur.md et rapport-de-faisabilite.md supprimés, noms de fichier retirés des tâches 3.2 et 4.5 ; seuils des décisions D2 et D3 reportés dans la feuille de route. Ajout de l'hypothèse HP-18. Dates inchangées."
+    },
+    {
+      "version": "2.18",
+      "date": "2026-12-16",
+      "change": "Ajout de la tâche 7.7 « Audit de sécurité avant certification » (expert cybersécurité, 10 jours ouvrés, du 02/08 au 13/08/2027), en fin à fin avec les tests système (7.5) ; la certification (8.1) dépend désormais de 7.5 et 7.7. Ajout de l'hypothèse HP-19. Dates des jalons inchangées."
+    },
+    {
+      "version": "2.19",
+      "date": "2026-12-16",
+      "change": "Tâche 8.3 : commande des composants de présérie et de série initiale avancée après la nomenclature (6.4 au lieu de 7.4), délai porté de 60 à 130 jours ouvrés (26 semaines), ETP de l'acheteur ramené de 0,25 à 0,1. Ajout de l'hypothèse HP-20. Dates des jalons inchangées."
+    },
+    {
+      "version": "2.20",
+      "date": "2026-12-16",
+      "change": "Ajout des jalons budgétaires 5.12 « Déblocage du budget » (18/12/2026) et 6.8 « Engagement de la commande de série » (12/03/2027) ; les tâches 6.1 à 6.3 dépendent de 5.12 et la tâche 8.3 de 6.8. Ajout de l'hypothèse HP-21 (engagement de 93 500 € au jalon 6.8). Dates inchangées."
+    },
+    {
+      "version": "2.21",
+      "date": "2026-12-16",
+      "change": "Ajout de la tâche 6.9 « Levée des conditions de D1 et D2 » (UX researcher et analyste marché, 2 ETP, 15 jours ouvrés, du 18/01 au 05/02/2027), après l'architecture (6.2) ; le jalon 6.8 dépend désormais de 6.4 et 6.9. Ajout de l'hypothèse HP-22. Dates des jalons inchangées."
+    },
+    {
+      "version": "2.22",
+      "date": "2026-12-16",
+      "change": "% réalisé mis à jour au 16/12/2026 d'après l'état des livrables : 2.1, 2.2 et 2.4 à 100 % (recherche documentaire terminée), 5.5 à 5.9 à 100 % (registre des risques, budget, PMP maître, communications interne et exécutive rédigés), 10.1 à 13 % (38 jours ouvrés écoulés sur 300). 2.3 reste à 10 %, 5.1 à 20 %, 5.10 à 0 % en attente de la revue qualité."
+    }
+  ],
+  "interpretation": "Percent complete is the spreadsheet's planning field, not by itself independent acceptance evidence. Phases 3 and 4 are 0%; downstream work remains conditional."
+}

@@ -1,0 +1,114 @@
+{
+  "_meta": {
+    "sources": [
+      {
+        "path": "04-references/Plaquettes_fictives/04-budget-fictif.csv",
+        "version": "fictif",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "9e8904e3060f4c6553bf93f6643054b8f0092c3a510dc99efd90074c8b160f71",
+        "note": "Fournisseurs et prix fictifs, aucune offre ou commande réelle."
+      },
+      {
+        "path": "04-references/Plaquettes_fictives/02-fournisseurs-composants.html",
+        "version": "fictif",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "345a6c03a3e69c7ccf533dede14d8c74926c2df70f8db7ad0920a17c7a50eabc",
+        "note": ""
+      }
+    ],
+    "count": 10
+  },
+  "suppliers": [
+    {
+      "supplier": "NordCap IoT",
+      "component": "ESP32-S3 Wi-Fi/BLE dev board",
+      "indicative_price_range": "2 × 14–22 €",
+      "quantity": "prototype",
+      "note": "Fiction; inspiration technique ESP32. Prix indicatif hors port.",
+      "fictional": true,
+      "quote_obtained": false
+    },
+    {
+      "supplier": "ThermoTrace",
+      "component": "Sonde numérique DS18B20 inox étanche",
+      "indicative_price_range": "2 × 5–9 €",
+      "quantity": "prototype",
+      "note": "Fiction; fourchette de travail, non devis.",
+      "fictional": true,
+      "quote_obtained": false
+    },
+    {
+      "supplier": "CircuLab Ouest",
+      "component": "PCB prototype + passifs + connecteurs",
+      "indicative_price_range": "10–35 € lot proto",
+      "quantity": "prototype",
+      "note": "Fiction; coût dépend du PCB et de l’assemblage.",
+      "fictional": true,
+      "quote_obtained": false
+    },
+    {
+      "supplier": "VisionFroid",
+      "component": "Module caméra grand-angle basse lumière",
+      "indicative_price_range": "18–45 €",
+      "quantity": "prototype",
+      "note": "Fiction; caméra illustrative, pas sélection produit.",
+      "fictional": true,
+      "quote_obtained": false
+    },
+    {
+      "supplier": "CodeBarre Armor",
+      "component": "Lecteur code-barres 2D compact",
+      "indicative_price_range": "15–40 €",
+      "quantity": "prototype",
+      "note": "Fiction; interface USB/UART à confirmer.",
+      "fictional": true,
+      "quote_obtained": false
+    },
+    {
+      "supplier": "PèseBocal",
+      "component": "Cellule de charge + HX711 (4 zones test)",
+      "indicative_price_range": "18–45 €",
+      "quantity": "prototype",
+      "note": "Fiction; validation mécanique et dérive requises.",
+      "fictional": true,
+      "quote_obtained": false
+    },
+    {
+      "supplier": "FreshSense",
+      "component": "Capteurs d’ouverture porte + humidité/température",
+      "indicative_price_range": "8–25 €",
+      "quantity": "prototype",
+      "note": "Fiction; ne remplace pas capteurs certifiés.",
+      "fictional": true,
+      "quote_obtained": false
+    },
+    {
+      "supplier": "PixelCuisine",
+      "component": "Écran TFT/OLED + buzzer + LEDs",
+      "indicative_price_range": "8–25 €",
+      "quantity": "prototype",
+      "note": "Fiction; variantes d’écran à comparer.",
+      "fictional": true,
+      "quote_obtained": false
+    },
+    {
+      "supplier": "PowerSafe Électronique",
+      "component": "Alimentation isolée basse tension / protections",
+      "indicative_price_range": "12–30 €",
+      "quantity": "prototype",
+      "note": "Fiction; spécifications/CE à vérifier.",
+      "fictional": true,
+      "quote_obtained": false
+    },
+    {
+      "supplier": "FroidLogix Connect",
+      "component": "Passerelle Wi-Fi, boîtier et faisceau prototype",
+      "indicative_price_range": "25–70 €",
+      "quantity": "prototype",
+      "note": "Fiction; prix indicatif, hors conception industrielle.",
+      "fictional": true,
+      "quote_obtained": false
+    }
+  ],
+  "notice": "Fictional supplier names and working price ranges; not real quotations, purchase orders, or verified market prices."
+}

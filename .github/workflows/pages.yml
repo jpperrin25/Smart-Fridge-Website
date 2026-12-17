@@ -28,22 +28,6 @@ jobs:
         run: npm install --no-package-lock
       - name: Build site
         run: npm run build
-      - name: Adapt links to the GitHub Pages project path
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          root = Path('dist')
-          prefix = '/Smart-Fridge-Website/'
-          for page in root.rglob('*.html'):
-              html = page.read_text(encoding='utf-8')
-              html = html.replace('href="/', f'href="{prefix}')
-              html = html.replace('src="/', f'src="{prefix}')
-              page.write_text(html, encoding='utf-8')
-          PY
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:

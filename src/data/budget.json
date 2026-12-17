@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "source": {
+      "path": "02-plan-de-management/budget.md",
+      "version": "1.2",
+      "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+      "sha256": "7c33c83e06b4794f9322e8be82172e3fa89f472c868bfaba31246bbd5dbad224",
+      "note": "Montants estimatifs HT; propositions et hypothèses, approbation finale à confirmer."
+    },
+    "currency": "EUR",
+    "tax": "hors taxes",
+    "status": "estimate / funding request, not confirmed authorization"
+  },
+  "items": [
+    {
+      "category": "Human resources (valued workload)",
+      "before_D4_eur": 38357,
+      "after_D4_eur": 549200,
+      "total_eur": 587557
+    },
+    {
+      "category": "Equipment and software",
+      "before_D4_eur": 0,
+      "after_D4_eur": 25900,
+      "total_eur": 25900
+    },
+    {
+      "category": "Test bench and prototypes",
+      "before_D4_eur": 260,
+      "after_D4_eur": 13328,
+      "total_eur": 13588
+    },
+    {
+      "category": "Industrialization",
+      "before_D4_eur": 0,
+      "after_D4_eur": 88500,
+      "total_eur": 88500
+    },
+    {
+      "category": "External services",
+      "before_D4_eur": 8796,
+      "after_D4_eur": 130000,
+      "total_eur": 138796
+    },
+    {
+      "category": "Risk provision",
+      "before_D4_eur": 0,
+      "after_D4_eur": 49350,
+      "total_eur": 49350
+    }
+  ],
+  "project_total_eur": 903691,
+  "before_D4_eur": 47413,
+  "requested_after_D4_eur": 856278,
+  "external_costs_after_D4_eur": 307078,
+  "annual_recurring_after_launch_eur": 90400,
+  "series_initial_stock_commitment_eur": 85000,
+  "series_stock_commitment_date": "2027-03-12",
+  "notes": [
+    "The €85,000 initial series stock and annual recurring €90,400 are presented separately from the €856,278 request in the budget document.",
+    "Amounts remain estimates; supplier quotes and board approval are not evidenced here."
+  ]
+}

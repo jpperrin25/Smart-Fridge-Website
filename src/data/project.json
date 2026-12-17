@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "sources": [
+      {
+        "path": "01-cadrage/document-de-cadrage.md",
+        "version": "1.2",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "46719410811c9dc157f1ce81bbcb3259525c9e0413e847d5d26a81500d94f98e",
+        "note": ""
+      },
+      {
+        "path": "README.md",
+        "version": "version du commit e480c116b4ec37867a0a17d8562377bff0819a22",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "4a1da63055ff238536d36e2b3daed47e15b58efe6f41cba6a1c79408a37aa77b",
+        "note": ""
+      }
+    ],
+    "generated_from_commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e"
+  },
+  "name": "Smart Fridge",
+  "company_case": "FroidNova Électroménager (entreprise fictive)",
+  "purpose": "Cadrer et planifier une décision d'investissement pour un réfrigérateur connecté; le dossier ne constitue pas un produit développé ni une étude primaire achevée.",
+  "problem": "L'entreprise cherche un relais de croissance et doit évaluer désirabilité, viabilité économique et faisabilité technique/industrielle avant tout engagement important.",
+  "value_proposition_hypothesis": "Suivre le contenu, les quantités et les dates des aliments, prévenir les oublis et proposer des repas à partir du stock; hypothèse à valider auprès des foyers.",
+  "scope": {
+    "included": "Modules connectés autour d'une plateforme frigorifique existante : électronique, capteurs, logiciel, cloud et application selon décision future.",
+    "excluded": "Le dossier actuel ne prouve ni fabrication d'un produit commercial ni validation utilisateur primaire ni lancement."
+  },
+  "decision_state": "D4 planned 2026-12-18; do not infer board approval from plan dates."
+}

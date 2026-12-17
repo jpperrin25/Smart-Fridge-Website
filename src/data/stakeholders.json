@@ -1,0 +1,113 @@
+{
+  "_meta": {
+    "sources": [
+      {
+        "path": "01-cadrage/document-de-cadrage.md",
+        "version": "1.2",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "46719410811c9dc157f1ce81bbcb3259525c9e0413e847d5d26a81500d94f98e",
+        "note": ""
+      },
+      {
+        "path": "04-references/Plaquettes_fictives/01-parties-prenantes.html",
+        "version": "fictif",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "b1463bf0f083d01364d5fc0e440864841216d1841187d8afa25147c41c152ae6",
+        "note": "Contenu de travail fictif; footer historique affiche V2.12, aucune donnée de planning reprise de ce footer."
+      }
+    ]
+  },
+  "stakeholders": [
+    {
+      "id": 1,
+      "group": "Board",
+      "role": "Conseil d’administration",
+      "expectation_or_work": "Decision maker / funding sponsor",
+      "engagement_point": "D1-D4, budget and gates",
+      "fictional": true,
+      "individual_identified": false
+    },
+    {
+      "id": 2,
+      "group": "Executive",
+      "role": "Direction générale",
+      "expectation_or_work": "Strategic arbitration",
+      "engagement_point": "Strategy, resources, positioning",
+      "fictional": true,
+      "individual_identified": false
+    },
+    {
+      "id": 3,
+      "group": "Project",
+      "role": "Équipe projet",
+      "expectation_or_work": "Framing and delivery",
+      "engagement_point": "Scope, roles, reporting",
+      "fictional": true,
+      "individual_identified": false
+    },
+    {
+      "id": 4,
+      "group": "Engineering",
+      "role": "R&D / bureau d’études",
+      "expectation_or_work": "Technical feasibility",
+      "engagement_point": "Architecture, constraints, proof",
+      "fictional": true,
+      "individual_identified": false
+    },
+    {
+      "id": 5,
+      "group": "Operations",
+      "role": "Production & supply chain",
+      "expectation_or_work": "Industrialization and sourcing",
+      "engagement_point": "BOM, lead times, quality",
+      "fictional": true,
+      "individual_identified": false
+    },
+    {
+      "id": 6,
+      "group": "Market",
+      "role": "Marketing & commercial",
+      "expectation_or_work": "Market and value proposition",
+      "engagement_point": "Segments, pricing, channels",
+      "fictional": true,
+      "individual_identified": false
+    },
+    {
+      "id": 7,
+      "group": "Compliance",
+      "role": "Juridique / DPO / cybersécurité",
+      "expectation_or_work": "Privacy, regulatory and security review",
+      "engagement_point": "Data, privacy-by-design, radio/CE",
+      "fictional": true,
+      "individual_identified": false
+    },
+    {
+      "id": 8,
+      "group": "Users",
+      "role": "Foyers utilisateurs",
+      "expectation_or_work": "User research and beta participants",
+      "engagement_point": "Interviews/testing only when recruited",
+      "fictional": true,
+      "individual_identified": false
+    },
+    {
+      "id": 9,
+      "group": "Channel",
+      "role": "Distributeur électroménager",
+      "expectation_or_work": "Sales channel",
+      "engagement_point": "Retail fit, installation and returns",
+      "fictional": true,
+      "individual_identified": false
+    },
+    {
+      "id": 10,
+      "group": "External",
+      "role": "Laboratoire de conformité",
+      "expectation_or_work": "External test provider",
+      "engagement_point": "Scope, samples, schedule and quote",
+      "fictional": true,
+      "individual_identified": false
+    }
+  ],
+  "notice": "All supplier companies, partner personas and companies in the brochure are explicitly fictional. No real person or appointment is represented."
+}

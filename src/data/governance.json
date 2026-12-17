@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "sources": [
+      {
+        "path": "02-plan-de-management/pmp-maitre.md",
+        "version": "1.0",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "da6e963ef37786e0ceda9d73c29bbe45b47ec27af67d8204c5e23590b1eff2ff",
+        "note": ""
+      },
+      {
+        "path": "03-communication/communication-interne.md",
+        "version": "1.0",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "e135ed5c9ced3cc35c262da70e0dac953678e20c75434ab0ea2ed30335e71e76",
+        "note": "Support préparé; non preuve d’envoi."
+      },
+      {
+        "path": "03-communication/communication-executive.md",
+        "version": "1.1",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "3352c516fd401d250da667ff639d9ecff853cbdc100a1029c1fcda5b5c2ce9ff",
+        "note": "Document de demande; non preuve d’approbation par le conseil."
+      },
+      {
+        "path": "02-plan-de-management/registre-des-risques.md",
+        "version": "2.0",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "f33c7cff8892eacd52a9eb02530f913cb3921ebc73fe415d5d01bc6cda26d298",
+        "note": ""
+      }
+    ]
+  },
+  "roles": [
+    {
+      "role": "Board",
+      "responsibility": "Investment authorization and D4 Go/No-Go"
+    },
+    {
+      "role": "Sponsor",
+      "responsibility": "Arbitration of material deviations and major gates"
+    },
+    {
+      "role": "Project manager",
+      "responsibility": "Coordination, planning, cost and risk follow-up"
+    },
+    {
+      "role": "Project team",
+      "responsibility": "Assigned tasks and early reporting of variance"
+    }
+  ],
+  "cadence_and_controls": {
+    "project_tracking": "Gantt task progress, milestone dates, budget committed vs plan, critical risks and quality criteria",
+    "reviews": "At D1-D4 and project steering committees",
+    "change_control": "Update affected documents, version history and dedicated Git commit; no such commit made in this consolidation."
+  },
+  "communication_materials": {
+    "internal": {
+      "source": {
+        "path": "03-communication/communication-interne.md",
+        "version": "1.0",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "e135ed5c9ced3cc35c262da70e0dac953678e20c75434ab0ea2ed30335e71e76",
+        "note": "Support préparé; non preuve d’envoi."
+      },
+      "state": "prepared; sending not evidenced"
+    },
+    "executive": {
+      "source": {
+        "path": "03-communication/communication-executive.md",
+        "version": "1.1",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "3352c516fd401d250da667ff639d9ecff853cbdc100a1029c1fcda5b5c2ce9ff",
+        "note": "Document de demande; non preuve d’approbation par le conseil."
+      },
+      "state": "prepared funding request; board approval not evidenced"
+    }
+  }
+}

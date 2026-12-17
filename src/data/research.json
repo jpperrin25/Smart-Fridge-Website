@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "sources": [
+      {
+        "path": "01-cadrage/synthese-recherche/synthese-de-recherche.md",
+        "version": "1.2",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "d3d450fc773a044c5a2221319a6fff8faff87b3d550ffcc7b8e3387c924d5067",
+        "note": "Recherche documentaire secondaire réalisée; étude primaire auprès des foyers non réalisée."
+      },
+      {
+        "path": "04-references/sources.md",
+        "version": "1.1",
+        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "sha256": "2e75869e3085344dda5aef12485410ff045ca0ed76075fa3ae5a6732a4e4dfcf",
+        "note": ""
+      }
+    ]
+  },
+  "execution_status": {
+    "desk_research": "completed and summarized in official document",
+    "primary_household_research": "not performed; interviews/questionnaire remain planned",
+    "user_hypotheses": "not definitively validated"
+  },
+  "findings_as_reported": [
+    {
+      "topic": "Food waste at home",
+      "reported_value": "about 29 kg per person/year, including 7 kg still packaged",
+      "source_named": "ADEME"
+    },
+    {
+      "topic": "Impact of food tracking",
+      "reported_value": "243 household witnesses: 25.5 to 10.4 kg/person/year (-59%)",
+      "source_named": "ADEME"
+    },
+    {
+      "topic": "Connected home adoption",
+      "reported_value": "36–40% use at least one connected object; 65% favorable to connected home",
+      "sources_named": [
+        "Insee 2024",
+        "Baromètre du numérique 2025",
+        "Rothelec 2025"
+      ]
+    },
+    {
+      "topic": "Connected refrigerator interest",
+      "reported_value": "about one person in ten; market sizing indication around 12,500 units/year in the team scenario",
+      "sources_named": [
+        "Qualitel-Ipsos",
+        "CivicScience"
+      ],
+      "uncertainty": "12,500 is an indicative calculation and includes team market-share assumption."
+    }
+  ],
+  "usage_note": "Preserve source-specific caveats and date context when visualizing; these secondary-source findings are not original user research."
+}
