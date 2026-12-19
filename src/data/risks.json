@@ -2,12 +2,12 @@
   "_meta": {
     "source": {
       "path": "02-plan-de-management/registre-des-risques.md",
-      "version": "2.0",
-      "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-      "sha256": "f33c7cff8892eacd52a9eb02530f913cb3921ebc73fe415d5d01bc6cda26d298",
-      "note": ""
+      "version": "2.1",
+      "commit": "59bff6f6aad44a4dbfcc39c1332d8f8f24c79ddc",
+      "sha256": "2e82e904594050c217702cd9701d5dd58866ad811f0f0fd1b662608a61f4b097",
+      "note": "Sept risques du registre resserré V2.0; pilotes R3/R4 alignés sur la mise à jour V2.1."
     },
-    "register_version": "2.0",
+    "register_version": "2.1",
     "count": 7
   },
   "scoring": "Score = probability × impact; major >=10, critical >=15 as defined by the register.",
@@ -20,7 +20,15 @@
       "impact": 5,
       "score": 15,
       "owner_role": "UX researcher",
-      "gantt_links": "2.3, D1, 6.9"
+      "gantt_links": "2.3, D1, 6.9",
+      "presentation_detail": {
+        "cause": "Recherche primaire non réalisée ou segment insuffisant.",
+        "impact": "Produit sans demande suffisamment démontrée.",
+        "prevention": "Entretiens, questionnaire et synthèse avant l’achat série.",
+        "response": "Ajuster le segment ou la valeur; suspendre le GO si le besoin n’est pas confirmé.",
+        "control": "Résultats et critères de D1 documentés.",
+        "treatment_source": "PowerPoint final, diapositive 14"
+      }
     },
     {
       "id": "R2",
@@ -30,7 +38,15 @@
       "impact": 4,
       "score": 16,
       "owner_role": "Product manager",
-      "gantt_links": "2.2, 3.2, D2, 9.1"
+      "gantt_links": "2.2, 3.2, D2, 9.1",
+      "presentation_detail": {
+        "cause": "Offres concurrentes et applications gratuites.",
+        "impact": "Valeur perçue ou modèle économique insuffisants.",
+        "prevention": "Benchmark, recherche et scénarios prix/marge.",
+        "response": "Revoir le segment et la proposition; revenir en D2 si non étayé.",
+        "control": "Benchmark, preuves terrain et chiffrage sourcé.",
+        "treatment_source": "PowerPoint final, diapositive 14"
+      }
     },
     {
       "id": "R3",
@@ -39,8 +55,16 @@
       "probability": 3,
       "impact": 4,
       "score": 12,
-      "owner_role": "Acheteur",
-      "gantt_links": "4.2, 6.4, 8.3"
+      "owner_role": "Acheteur supply chain",
+      "gantt_links": "4.2, 6.4, 8.3",
+      "presentation_detail": {
+        "cause": "Les prix des composants électroniques peuvent évoluer à la hausse; les offres fournisseurs ne sont pas encore confirmées.",
+        "impact": "Marge unitaire et point mort fragilisés; nomenclature à revoir.",
+        "prevention": "Chiffrer le coût unitaire sur des offres fournisseurs (tâche 4.2), puis vérifier à D3 que la marge prévue à D2 tient avec les coûts confirmés.",
+        "response": "Simplifier la nomenclature, par exemple avec un concept sans écran, ou réexaminer le prix dans la fourchette intermédiaire.",
+        "control": "Offres datées, coût unitaire et marge comparés au seuil de D2.",
+        "treatment_source": "Registre officiel des risques V2.1, section 3"
+      }
     },
     {
       "id": "R4",
@@ -49,8 +73,16 @@
       "probability": 4,
       "impact": 4,
       "score": 16,
-      "owner_role": "Acheteur",
-      "gantt_links": "6.7, 8.3, 8.4"
+      "owner_role": "Acheteur supply chain",
+      "gantt_links": "6.7, 8.3, 8.4",
+      "presentation_detail": {
+        "cause": "Disponibilité et délais de livraison des composants; le scénario prévoit un délai pouvant atteindre 26 semaines.",
+        "impact": "Retard des prototypes, de la présérie ou de la commercialisation; stock de sécurité et modification de nomenclature possibles.",
+        "prevention": "Qualifier au moins deux fournisseurs par composant critique, vérifier les délais réels et réserver le stock prototype après validation de la nomenclature. La commande de série est planifiée avant validation des prototypes.",
+        "response": "Substituer un composant équivalent déjà qualifié ou décaler le jalon de commercialisation après accord du sponsor.",
+        "control": "Délais confirmés, fournisseurs alternatifs qualifiés et nomenclature approuvée.",
+        "treatment_source": "Registre officiel des risques V2.1, section 3"
+      }
     },
     {
       "id": "R5",
@@ -60,7 +92,15 @@
       "impact": 4,
       "score": 12,
       "owner_role": "Architecte IoT",
-      "gantt_links": "4.1, D3, 7.5"
+      "gantt_links": "4.1, D3, 7.5",
+      "presentation_detail": {
+        "cause": "La reconnaissance par caméra peut rester partielle; l’identification par code-barres dépend de la couverture du catalogue.",
+        "impact": "Inventaire incomplet ou erroné; preuve de concept et développement à reprendre.",
+        "prevention": "Mesurer le taux d’identification sur 50 produits; le seuil prévu pour D3 est de 90 %, avec une correction manuelle prévue dans l’application.",
+        "response": "Limiter la première version au scan de code-barres confirmé par l’utilisateur et reporter la lecture des dates.",
+        "control": "Résultats d’essai sur 50 produits, taux d’identification, seuil D3 et cas de correction manuelle documentés.",
+        "treatment_source": "Registre officiel des risques V2.1, section 3"
+      }
     },
     {
       "id": "R6",
@@ -70,7 +110,15 @@
       "impact": 5,
       "score": 15,
       "owner_role": "Ingénieur conformité",
-      "gantt_links": "4.4, 7.7, 8.1"
+      "gantt_links": "4.4, 7.7, 8.1",
+      "presentation_detail": {
+        "cause": "Exigences cyber, données et conformité à instruire.",
+        "impact": "Retard ou échec de certification.",
+        "prevention": "Cartographier les exigences et préparer les essais.",
+        "response": "Corriger les écarts et replanifier avant mise sur le marché.",
+        "control": "Exigences, plan laboratoire et écarts documentés.",
+        "treatment_source": "PowerPoint final, diapositive 14"
+      }
     },
     {
       "id": "R7",
@@ -80,8 +128,16 @@
       "impact": 4,
       "score": 12,
       "owner_role": "Chef de projet",
-      "gantt_links": "6.1, 7.1 à 7.3"
+      "gantt_links": "6.1, 7.1 à 7.3",
+      "presentation_detail": {
+        "cause": "Le plan prévoit de recruter neuf profils en huit semaines; la disponibilité des personnes n’est pas confirmée.",
+        "impact": "Capacité insuffisante, phases de développement décalées et recours possible à des prestataires plus coûteux.",
+        "prevention": "Lancer les recrutements dès D4 et prévoir des prestataires en solution de repli.",
+        "response": "Démarrer avec des prestataires et prioriser backend et application lorsque les dépendances le permettent.",
+        "control": "Recrutements, disponibilités et solution de repli documentés avant les phases conditionnelles.",
+        "treatment_source": "Registre officiel des risques V2.1, section 3"
+      }
     }
   ],
-  "caveat": "Mitigations are planned treatments; risk closure or zero risk is not claimed."
+  "caveat": "Les 7 risques et scores du registre resserré V2.0 sont conservés; la version officielle V2.1 renomme les pilotes R3 et R4 en acheteur supply chain. Aucun risque n’est déclaré clos ou maîtrisé sans preuve."
 }

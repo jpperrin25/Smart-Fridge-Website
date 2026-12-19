@@ -2,17 +2,17 @@
   "_meta": {
     "source": {
       "path": "02-plan-de-management/gantt.xlsx",
-      "version": "V2.22",
-      "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-      "sha256": "1c2428bc37b8f60798acdd4f6696082656ffa59e7ed1e8815cacd93e4b842d38",
-      "note": "Source officielle du planning; données de cellule et formules extraites, classeur non modifié."
+      "version": "V2.23",
+      "commit": "bd66bc23c41608fbaf789a5f71db9eab285f11c0",
+      "sha256": "6aed6d71873c4c0c64229181ffab4a06fd01c3cba89588fd987c1f0efee80664",
+      "note": "Classeur officiel V2.23, extrait localement sans modification du document source."
     },
     "extraction": "gantt-extraction.json",
     "formula_cells": 5678,
     "formula_errors": 0,
     "missing_cached_formula_values": 0
   },
-  "version": "2.22",
+  "version": "2.23",
   "period": {
     "start": "2026-10-26",
     "planned_end": "2027-12-17"
@@ -330,7 +330,7 @@
       "wbs": "4.2",
       "phase": "ÉTUDE DE FAISABILITÉ",
       "title": "Consultation des fournisseurs de composants",
-      "owner": "Acheteur",
+      "owner": "Acheteur supply chain",
       "predecessors": [
         "3.3"
       ],
@@ -711,7 +711,7 @@
       "wbs": "6.7",
       "phase": "CONCEPTION DÉTAILLÉE",
       "title": "Commande et réception des composants des prototypes",
-      "owner": "Acheteur",
+      "owner": "Acheteur supply chain",
       "predecessors": [
         "6.4"
       ],
@@ -914,7 +914,7 @@
       "wbs": "8.3",
       "phase": "CERTIFICATION ET INDUSTRIALISATION",
       "title": "Commande et réception des composants de présérie et de série initiale",
-      "owner": "Acheteur",
+      "owner": "Acheteur supply chain",
       "predecessors": [
         "6.8"
       ],
@@ -964,8 +964,8 @@
     {
       "wbs": "9.1",
       "phase": "PRÉPARATION DE LA COMMERCIALISATION",
-      "title": "Stratégie de lancement (prix, canaux, marketing)",
-      "owner": "Responsable marketing",
+      "title": "Stratégie de lancement (prix, canaux, référencement auprès des distributeurs, marketing)",
+      "owner": "Responsable marketing et commercial",
       "predecessors": [
         "7.6"
       ],

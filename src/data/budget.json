@@ -2,62 +2,401 @@
   "_meta": {
     "source": {
       "path": "02-plan-de-management/budget.md",
-      "version": "1.2",
-      "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-      "sha256": "7c33c83e06b4794f9322e8be82172e3fa89f472c868bfaba31246bbd5dbad224",
-      "note": "Montants estimatifs HT; propositions et hypothèses, approbation finale à confirmer."
+      "version": "1.3",
+      "updated": "2026-12-17",
+      "commit": "3d97ffcb9a9e9dc5b6baf758036ac2901f52d78d",
+      "sha256": "26d6840ead59919b0bdd7abc3bc306de427f473efb3b8f4f76fde7b30f2e3548",
+      "note": "Montants estimatifs HT; charge valorisée, propositions et hypothèses; le document ne prouve pas une autorisation du conseil."
+    },
+    "planning_source": {
+      "path": "02-plan-de-management/gantt.xlsx",
+      "version": "V2.23",
+      "commit": "bd66bc23c41608fbaf789a5f71db9eab285f11c0",
+      "sha256": "6aed6d71873c4c0c64229181ffab4a06fd01c3cba89588fd987c1f0efee80664",
+      "note": "Le budget v1.3 indique une charge de 1 455,64 j/h; le PowerPoint final indique 1 417,64 j/h. Écart affiché et non arbitré."
     },
     "currency": "EUR",
-    "tax": "hors taxes",
-    "status": "estimate / funding request, not confirmed authorization"
+    "tax": "HT",
+    "status": "estimation / demande présentée, autorisation non attestée"
   },
-  "items": [
+  "approval_gate": "D4 / GO-NO-GO · planifié le 18/12/2026; approbation réelle à confirmer",
+  "budget_summary_eur": {
+    "before_D4": 47413,
+    "after_D4": 856278,
+    "project_total": 903691,
+    "board_request_after_D4": 856278,
+    "external_costs_after_D4": 307078,
+    "valued_people_cost_after_D4": 549200
+  },
+  "categories": [
     {
-      "category": "Human resources (valued workload)",
-      "before_D4_eur": 38357,
-      "after_D4_eur": 549200,
-      "total_eur": 587557
+      "category": "Ressources humaines (charge valorisée)",
+      "before_D4": 38357,
+      "after_D4": 549200,
+      "total": 587557
     },
     {
-      "category": "Equipment and software",
-      "before_D4_eur": 0,
-      "after_D4_eur": 25900,
-      "total_eur": 25900
+      "category": "Matériel et logiciels",
+      "before_D4": 0,
+      "after_D4": 25900,
+      "total": 25900
     },
     {
-      "category": "Test bench and prototypes",
-      "before_D4_eur": 260,
-      "after_D4_eur": 13328,
-      "total_eur": 13588
+      "category": "Banc d’essai et prototypes",
+      "before_D4": 260,
+      "after_D4": 13328,
+      "total": 13588
     },
     {
-      "category": "Industrialization",
-      "before_D4_eur": 0,
-      "after_D4_eur": 88500,
-      "total_eur": 88500
+      "category": "Industrialisation",
+      "before_D4": 0,
+      "after_D4": 88500,
+      "total": 88500
     },
     {
-      "category": "External services",
-      "before_D4_eur": 8796,
-      "after_D4_eur": 130000,
-      "total_eur": 138796
+      "category": "Prestations externes",
+      "before_D4": 8796,
+      "after_D4": 130000,
+      "total": 138796
     },
     {
-      "category": "Risk provision",
-      "before_D4_eur": 0,
-      "after_D4_eur": 49350,
-      "total_eur": 49350
+      "category": "Provision pour risques",
+      "before_D4": 0,
+      "after_D4": 49350,
+      "total": 49350
     }
   ],
-  "project_total_eur": 903691,
-  "before_D4_eur": 47413,
-  "requested_after_D4_eur": 856278,
-  "external_costs_after_D4_eur": 307078,
-  "annual_recurring_after_launch_eur": 90400,
-  "series_initial_stock_commitment_eur": 85000,
-  "series_stock_commitment_date": "2027-03-12",
-  "notes": [
-    "The €85,000 initial series stock and annual recurring €90,400 are presented separately from the €856,278 request in the budget document.",
-    "Amounts remain estimates; supplier quotes and board approval are not evidenced here."
-  ]
+  "people_rates_eur_per_day": {
+    "pilotage_and_expertise": 446,
+    "engineering_development_studies_marketing": 399,
+    "quality_procurement_supply_support": 366
+  },
+  "people_costs_by_role": [
+    {
+      "role": "Chef de projet",
+      "rate": 446,
+      "days_before_D4": 25.64,
+      "days_after_D4": 152,
+      "cost_before_D4": 11435,
+      "cost_after_D4": 67792
+    },
+    {
+      "role": "Product manager",
+      "rate": 446,
+      "days_before_D4": 8.25,
+      "days_after_D4": 0,
+      "cost_before_D4": 3680,
+      "cost_after_D4": 0
+    },
+    {
+      "role": "Architecte IoT",
+      "rate": 446,
+      "days_before_D4": 10.5,
+      "days_after_D4": 25,
+      "cost_before_D4": 4683,
+      "cost_after_D4": 11150
+    },
+    {
+      "role": "Expert cybersécurité",
+      "rate": 446,
+      "days_before_D4": 4,
+      "days_after_D4": 10,
+      "cost_before_D4": 1784,
+      "cost_after_D4": 4460
+    },
+    {
+      "role": "Analyste marché",
+      "rate": 399,
+      "days_before_D4": 12.75,
+      "days_after_D4": 15,
+      "cost_before_D4": 5087,
+      "cost_after_D4": 5985
+    },
+    {
+      "role": "UX researcher",
+      "rate": 399,
+      "days_before_D4": 13,
+      "days_after_D4": 45,
+      "cost_before_D4": 5187,
+      "cost_after_D4": 17955
+    },
+    {
+      "role": "UX/UI designer",
+      "rate": 399,
+      "days_before_D4": 3,
+      "days_after_D4": 30,
+      "cost_before_D4": 1197,
+      "cost_after_D4": 11970
+    },
+    {
+      "role": "Ingénieur électronique",
+      "rate": 399,
+      "days_before_D4": 7,
+      "days_after_D4": 160,
+      "cost_before_D4": 2793,
+      "cost_after_D4": 63840
+    },
+    {
+      "role": "Développeur embarqué",
+      "rate": 399,
+      "days_before_D4": 0,
+      "days_after_D4": 160,
+      "cost_before_D4": 0,
+      "cost_after_D4": 63840
+    },
+    {
+      "role": "Développeur backend",
+      "rate": 399,
+      "days_before_D4": 0,
+      "days_after_D4": 160,
+      "cost_before_D4": 0,
+      "cost_after_D4": 63840
+    },
+    {
+      "role": "Développeur mobile",
+      "rate": 399,
+      "days_before_D4": 0,
+      "days_after_D4": 160,
+      "cost_before_D4": 0,
+      "cost_after_D4": 63840
+    },
+    {
+      "role": "Ingénieur industrialisation",
+      "rate": 399,
+      "days_before_D4": 4,
+      "days_after_D4": 240,
+      "cost_before_D4": 1596,
+      "cost_after_D4": 95760
+    },
+    {
+      "role": "Ingénieur conformité",
+      "rate": 399,
+      "days_before_D4": 0,
+      "days_after_D4": 40,
+      "cost_before_D4": 0,
+      "cost_after_D4": 15960
+    },
+    {
+      "role": "Responsable marketing et commercial",
+      "rate": 399,
+      "days_before_D4": 0,
+      "days_after_D4": 40,
+      "cost_before_D4": 0,
+      "cost_after_D4": 15960
+    },
+    {
+      "role": "Ingénieur QA",
+      "rate": 366,
+      "days_before_D4": 0,
+      "days_after_D4": 90,
+      "cost_before_D4": 0,
+      "cost_after_D4": 32940
+    },
+    {
+      "role": "Acheteur supply chain",
+      "rate": 366,
+      "days_before_D4": 2.5,
+      "days_after_D4": 18,
+      "cost_before_D4": 915,
+      "cost_after_D4": 6588
+    },
+    {
+      "role": "Responsable support",
+      "rate": 366,
+      "days_before_D4": 0,
+      "days_after_D4": 20,
+      "cost_before_D4": 0,
+      "cost_after_D4": 7320
+    }
+  ],
+  "cost_details": [
+    {
+      "category": "Matériel et logiciels",
+      "label": "Ordinateurs des 9 recrues",
+      "calculation": "9 × 2 000 €",
+      "amount": 18000,
+      "period": "Après D4",
+      "status": "estimation"
+    },
+    {
+      "category": "Matériel et logiciels",
+      "label": "Smartphones de test",
+      "calculation": "6 × 400 €",
+      "amount": 2400,
+      "period": "Après D4",
+      "status": "hypothèse"
+    },
+    {
+      "category": "Matériel et logiciels",
+      "label": "Outils de développement",
+      "calculation": "10 comptes × 20 € × 11 mois",
+      "amount": 2200,
+      "period": "Après D4",
+      "status": "hypothèse"
+    },
+    {
+      "category": "Matériel et logiciels",
+      "label": "Environnements cloud développement, recette, bêta",
+      "calculation": "4 × 75 € × 11 mois",
+      "amount": 3300,
+      "period": "Après D4",
+      "status": "hypothèse"
+    },
+    {
+      "category": "Banc et prototypes",
+      "label": "Produits de test et lecteurs code-barres",
+      "calculation": "50 × 4 € + 2 × 30 €",
+      "amount": 260,
+      "period": "Avant D4",
+      "status": "hypothèse / éléments de stock"
+    },
+    {
+      "category": "Banc et prototypes",
+      "label": "Kits des prototypes",
+      "calculation": "22 × 164 €",
+      "amount": 3608,
+      "period": "Après D4",
+      "status": "prix publics et hypothèses"
+    },
+    {
+      "category": "Banc et prototypes",
+      "label": "Réfrigérateurs des prototypes",
+      "calculation": "20 × 486 €",
+      "amount": 9720,
+      "period": "Après D4",
+      "status": "valorisation indicative"
+    },
+    {
+      "category": "Industrialisation",
+      "label": "Outillage de montage des modules",
+      "calculation": "1 ligne",
+      "amount": 50000,
+      "period": "Après D4",
+      "status": "hypothèse à confirmer par audit industriel"
+    },
+    {
+      "category": "Industrialisation",
+      "label": "Banc de test de fin de ligne",
+      "calculation": "1 banc",
+      "amount": 30000,
+      "period": "Après D4",
+      "status": "hypothèse à confirmer par audit industriel"
+    },
+    {
+      "category": "Industrialisation",
+      "label": "Composants de présérie",
+      "calculation": "100 × 85 €",
+      "amount": 8500,
+      "period": "Après D4",
+      "status": "nomenclature estimative"
+    },
+    {
+      "category": "Prestations externes",
+      "label": "Études sectorielles",
+      "calculation": "2 licences",
+      "amount": 8796,
+      "period": "Avant D4",
+      "status": "estimation sourcée"
+    },
+    {
+      "category": "Prestations externes",
+      "label": "Questionnaire auprès des foyers",
+      "calculation": "400 répondants × 5 €",
+      "amount": 2000,
+      "period": "Après D4",
+      "status": "hypothèse"
+    },
+    {
+      "category": "Prestations externes",
+      "label": "Indemnisation des entretiens",
+      "calculation": "20 × 50 €",
+      "amount": 1000,
+      "period": "Après D4",
+      "status": "hypothèse"
+    },
+    {
+      "category": "Prestations externes",
+      "label": "Bêta : recrutement et indemnisation de 10 foyers",
+      "calculation": "1 000 € + 10 × 100 €",
+      "amount": 2000,
+      "period": "Après D4",
+      "status": "hypothèse"
+    },
+    {
+      "category": "Prestations externes",
+      "label": "Campagne de certification CE",
+      "calculation": "1 campagne",
+      "amount": 20000,
+      "period": "Après D4",
+      "status": "estimation haute à confirmer par laboratoire"
+    },
+    {
+      "category": "Prestations externes",
+      "label": "Cabinet de recrutement",
+      "calculation": "20 % des salaires des 9 recrues",
+      "amount": 105000,
+      "period": "Après D4",
+      "status": "hypothèse de taux"
+    },
+    {
+      "category": "Provision pour risques",
+      "label": "R3 · coût unitaire supérieur",
+      "calculation": "10 % de 1 100 composants × 85 €",
+      "amount": 9350,
+      "period": "Après D4",
+      "status": "provision estimative"
+    },
+    {
+      "category": "Provision pour risques",
+      "label": "R6 · seconde campagne de certification",
+      "calculation": "1 campagne",
+      "amount": 20000,
+      "period": "Après D4",
+      "status": "provision estimative"
+    },
+    {
+      "category": "Provision pour risques",
+      "label": "R7 · prestataires de repli",
+      "calculation": "forfait hypothétique",
+      "amount": 20000,
+      "period": "Après D4",
+      "status": "hypothèse"
+    }
+  ],
+  "outside_project_commitments": {
+    "series_initial_stock_eur": 85000,
+    "series_initial_stock_date": "2027-03-12",
+    "series_commitment_eur": 93500,
+    "series_order_eur": 97108,
+    "note": "Montants annoncés à des étapes différentes dans le budget; 85 000 € de stock sont hors total projet et doivent être autorisés séparément."
+  },
+  "annual_recurring_eur": 90400,
+  "workload_reconciliation": {
+    "budget_document_person_days": {
+      "before_D4": 90.64,
+      "after_D4": 1365,
+      "total": 1455.64
+    },
+    "gantt_v2_23_person_days": {
+      "before_D4_phases_1_to_5": 70.64,
+      "phases_6_to_9": 1235,
+      "transversal_management": 150,
+      "total": 1455.64
+    },
+    "presentation_person_days": {
+      "before_D4": 70.64,
+      "phases_6_to_9": 1197,
+      "transversal_management": 150,
+      "total": 1417.64
+    },
+    "difference_presentation_vs_gantt_total": 38,
+    "status": "Répartitions détaillées différentes dans les sources; chiffres présentés séparément et à arbitrer."
+  },
+  "simulation": {
+    "enabled": true,
+    "default_hypothetical_daily_rate_eur": 650,
+    "rate_min_eur": 250,
+    "rate_max_eur": 1500,
+    "notice": "Simulation ajustable distincte des estimations par rôle du budget v1.3; ce n’est ni devis ni autorisation de dépense."
+  }
 }
