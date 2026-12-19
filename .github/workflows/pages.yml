@@ -3,6 +3,9 @@ name: Publish Smart Fridge site
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:
@@ -12,11 +15,13 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,14 +30,28 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install --no-package-lock
+        run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
       - name: Build site
         run: npm run build
+      - name: Prefix project links for GitHub Pages
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import re
+          for page in Path('dist').rglob('*.html'):
+              html = page.read_text(encoding='utf-8')
+              html = re.sub(r'href="/(?!Smart-Fridge-Website/)', 'href="/Smart-Fridge-Website/', html)
+              html = re.sub(r'src="/(?!Smart-Fridge-Website/)', 'src="/Smart-Fridge-Website/', html)
+              page.write_text(html, encoding='utf-8')
+          PYCODE
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

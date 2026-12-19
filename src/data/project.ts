@@ -1,11 +1,11 @@
-export const sourceCommit = 'd3b58b96b786b8f768300b312ddc7cf69764e25e';
-export const sourceVersion = 'Gantt V2.22 · dossier officiel du 17 décembre 2026';
+export const sourceCommit = '531419206ff3eb594441fb079d8691fec056738e';
+export const sourceVersion = 'Gantt V2.23 · clone final vérifié le 18 décembre 2026 · commit 5314192';
 export const sections = [
   { href: '/cadrage', title: 'Cadrage', eyebrow: '01 · Comprendre', text: 'Le besoin stratégique, les hypothèses et le périmètre de la décision.' },
   { href: '/recherche', title: 'Recherche', eyebrow: '02 · Vérifier', text: 'Ce que disent les sources documentaires et ce qu’il reste à valider auprès des foyers.' },
   { href: '/produit', title: 'Concept produit', eyebrow: '03 · Explorer', text: 'Inventaire, quantités et dates : une proposition de valeur encore à tester.' },
   { href: '/architecture', title: 'Banc technique', eyebrow: '04 · Démontrer', text: 'Le périmètre prévu pour une preuve de concept indépendante.' },
-  { href: '/planning', title: 'Planning', eyebrow: '05 · Organiser', text: 'Gantt V2.22, 58 tâches et jalons conditionnels jusqu’en décembre 2027.' },
+  { href: '/planning', title: 'Planning', eyebrow: '05 · Organiser', text: 'Gantt V2.23, 58 tâches et jalons conditionnels jusqu’en décembre 2027.' },
   { href: '/budget', title: 'Budget', eyebrow: '06 · Estimer', text: 'Scénario de composants interactif et demande de financement présentée séparément.' },
   { href: '/equipements', title: 'Composants', eyebrow: '07 · Comparer', text: 'Rôles, variantes et fourchettes fictives des plaquettes.' },
   { href: '/parties-prenantes', title: 'Parties prenantes', eyebrow: '08 · Aligner', text: 'Dix rôles fictifs, leurs attentes et les moments d’engagement.' },

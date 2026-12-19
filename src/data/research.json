@@ -4,15 +4,15 @@
       {
         "path": "01-cadrage/synthese-recherche/synthese-de-recherche.md",
         "version": "1.2",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "commit": "56f0c8f814694d3fd724de4b95374325daa01dc4",
         "sha256": "d3d450fc773a044c5a2221319a6fff8faff87b3d550ffcc7b8e3387c924d5067",
         "note": "Recherche documentaire secondaire réalisée; étude primaire auprès des foyers non réalisée."
       },
       {
         "path": "04-references/sources.md",
         "version": "1.1",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "2e75869e3085344dda5aef12485410ff045ca0ed76075fa3ae5a6732a4e4dfcf",
+        "commit": "a2efc9151e78454b7264816b30af0c68a715690d",
+        "sha256": "0077ffd727fde2d54159f82f28dea77b0307a0cf610683e139c1e3942b2130d7",
         "note": ""
       }
     ]

@@ -4,7 +4,7 @@ Site statique Astro/TypeScript pour présenter le projet et préparer la soutena
 
 ## Source de vérité éditoriale
 
-Les pages sont synthétisées à partir du clone officiel `Smart-Fridge-Final`, baseline consultée le 17/12/2026 (commit `e480c116`, Gantt V2.22). Les documents du clone officiel ne sont pas modifiés. Les JSON éditoriaux préparés pour le site sont versionnés dans `src/data/` avec leurs références aux sources.
+Les pages sont synthétisées à partir du clone officiel `Smart-Fridge-Final`, clone final vérifié au commit `5314192` (Gantt V2.23, Budget V1.3, registre V2.1), et du PowerPoint final de soutenance (19 diapositives). Les documents officiels ne sont pas modifiés. Les données éditoriales de `src/data/` conservent leurs références et leurs réserves; les charges du Gantt et de la présentation restent séparées lorsqu’elles divergent.
 
 Les états planifiés, estimatifs, fictifs, conditionnels et non attestés sont explicitement distingués. Les plaquettes fournisseurs/parties prenantes sont fictives. Le budget projet et les scénarios de composants interactifs ont des périmètres séparés.
 
@@ -25,4 +25,4 @@ GitHub Actions construit et publie le site : https://jpperrin25.github.io/Smart-
 
 ## Pages
 
-Accueil interactif, cadrage, recherche, concept produit, banc technique, planning Gantt V2.22, budget, composants, parties prenantes, risques et communication.
+Accueil avec scène Three.js manipulable, cadrage, recherche, concept produit, banc technique, planning Gantt V2.23, budget HT V1.3 avec simulation RH distincte, composants, parties prenantes, risques V2.0 et parcours de communication interactifs.

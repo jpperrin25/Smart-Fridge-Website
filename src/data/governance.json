@@ -3,30 +3,30 @@
     "sources": [
       {
         "path": "02-plan-de-management/pmp-maitre.md",
-        "version": "1.0",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "da6e963ef37786e0ceda9d73c29bbe45b47ec27af67d8204c5e23590b1eff2ff",
+        "version": "1.1",
+        "commit": "44813799e0b88093d89a818943c83037ede96381",
+        "sha256": "25dac2271b8404430d75e72fd6e6557dbbfc8938523efdd51be984ac7a3c3177",
         "note": ""
       },
       {
         "path": "03-communication/communication-interne.md",
-        "version": "1.0",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "e135ed5c9ced3cc35c262da70e0dac953678e20c75434ab0ea2ed30335e71e76",
+        "version": "1.1",
+        "commit": "a584c3cbb2520a6721148e31ca6dad4b34892341",
+        "sha256": "9a7ff705a81d29943024347a85a3524d4075de9d845a2b0167424e8d524a64d5",
         "note": "Support préparé; non preuve d’envoi."
       },
       {
         "path": "03-communication/communication-executive.md",
-        "version": "1.1",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "3352c516fd401d250da667ff639d9ecff853cbdc100a1029c1fcda5b5c2ce9ff",
+        "version": "1.2",
+        "commit": "c92921695bb5d2035f646a0f6c81865d429933af",
+        "sha256": "11812c1b5008da6f5b8cc2029a0718486f432171440b4f519f95fb422666e754",
         "note": "Document de demande; non preuve d’approbation par le conseil."
       },
       {
         "path": "02-plan-de-management/registre-des-risques.md",
-        "version": "2.0",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "f33c7cff8892eacd52a9eb02530f913cb3921ebc73fe415d5d01bc6cda26d298",
+        "version": "2.1",
+        "commit": "59bff6f6aad44a4dbfcc39c1332d8f8f24c79ddc",
+        "sha256": "2e82e904594050c217702cd9701d5dd58866ad811f0f0fd1b662608a61f4b097",
         "note": ""
       }
     ]
@@ -58,9 +58,9 @@
     "internal": {
       "source": {
         "path": "03-communication/communication-interne.md",
-        "version": "1.0",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "e135ed5c9ced3cc35c262da70e0dac953678e20c75434ab0ea2ed30335e71e76",
+        "version": "1.1",
+        "commit": "a584c3cbb2520a6721148e31ca6dad4b34892341",
+        "sha256": "9a7ff705a81d29943024347a85a3524d4075de9d845a2b0167424e8d524a64d5",
         "note": "Support préparé; non preuve d’envoi."
       },
       "state": "prepared; sending not evidenced"
@@ -68,9 +68,9 @@
     "executive": {
       "source": {
         "path": "03-communication/communication-executive.md",
-        "version": "1.1",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "3352c516fd401d250da667ff639d9ecff853cbdc100a1029c1fcda5b5c2ce9ff",
+        "version": "1.2",
+        "commit": "c92921695bb5d2035f646a0f6c81865d429933af",
+        "sha256": "11812c1b5008da6f5b8cc2029a0718486f432171440b4f519f95fb422666e754",
         "note": "Document de demande; non preuve d’approbation par le conseil."
       },
       "state": "prepared funding request; board approval not evidenced"

@@ -4,14 +4,14 @@
       {
         "path": "04-references/Plaquettes_fictives/04-budget-fictif.csv",
         "version": "fictif",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "commit": "a0fd032183f4ed7aa68e77877e578a4fbeeccc1e",
         "sha256": "9e8904e3060f4c6553bf93f6643054b8f0092c3a510dc99efd90074c8b160f71",
         "note": "Fournisseurs et prix fictifs, aucune offre ou commande réelle."
       },
       {
         "path": "04-references/Plaquettes_fictives/02-fournisseurs-composants.html",
         "version": "fictif",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "commit": "5e2179386e5af048ddf835954dcd7f6625890b00",
         "sha256": "345a6c03a3e69c7ccf533dede14d8c74926c2df70f8db7ad0920a17c7a50eabc",
         "note": ""
       }

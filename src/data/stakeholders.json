@@ -3,15 +3,15 @@
     "sources": [
       {
         "path": "01-cadrage/document-de-cadrage.md",
-        "version": "1.2",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "46719410811c9dc157f1ce81bbcb3259525c9e0413e847d5d26a81500d94f98e",
+        "version": "1.3",
+        "commit": "07b811af15a0ea3091378c3fd97894c5deb817c1",
+        "sha256": "e572148929be46b876f511f164d6b45982344966be53edaeb296510e87f900a4",
         "note": ""
       },
       {
         "path": "04-references/Plaquettes_fictives/01-parties-prenantes.html",
         "version": "fictif",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
+        "commit": "5e2179386e5af048ddf835954dcd7f6625890b00",
         "sha256": "b1463bf0f083d01364d5fc0e440864841216d1841187d8afa25147c41c152ae6",
         "note": "Contenu de travail fictif; footer historique affiche V2.12, aucune donnée de planning reprise de ce footer."
       }

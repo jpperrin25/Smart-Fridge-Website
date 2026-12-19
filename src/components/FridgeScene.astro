@@ -1,0 +1,134 @@
+---
+const parts = [
+  { id: 'platform', n: '01', name: 'Plateforme frigorifique', type: 'Plateforme existante', note: 'Le projet étudie l’ajout de modules connectés à un réfrigérateur existant. Le réfrigérateur lui-même n’est pas reconçu.' },
+  { id: 'door', n: '02', name: 'Porte & interface', type: 'Interface conceptuelle', note: 'Une interface utilisateur est envisagée. Aucun écran ou parcours applicatif n’est présenté comme réalisé.' },
+  { id: 'sensors', n: '03', name: 'Capteurs température & humidité', type: 'À étudier', note: 'Les capteurs d’ambiance sont des pistes à comparer pendant la faisabilité.' },
+  { id: 'esp', n: '04', name: 'Module ESP32', type: 'Banc d’essai prévu', note: 'Le microcontrôleur est envisagé pour le banc autonome; son intégration au réfrigérateur n’est pas validée.' },
+  { id: 'probe', n: '05', name: 'Sonde DS18B20', type: 'Banc d’essai prévu', note: 'Sonde numérique de température prévue pour éprouver la chaîne de mesure sur banc.' },
+  { id: 'load', n: '06', name: 'Capteur de charge · 4,7 kΩ', type: 'Banc d’essai prévu', note: 'Montage à éprouver pour estimer des quantités. Le seuil de fiabilité reste à démontrer.' },
+  { id: 'breadboard', n: '07', name: 'Breadboard & fils Dupont', type: 'Montage de laboratoire', note: 'Montage de preuve de concept indépendant, non intégré à un produit industriel.' },
+  { id: 'wifi', n: '08', name: 'Communication Wi‑Fi', type: 'Architecture à choisir', note: 'La transmission est représentée comme un flux conceptuel; protocole et sécurité restent à définir.' },
+  { id: 'cloud', n: '09', name: 'Application & services cloud', type: 'Services conceptuels', note: 'Les services et l’application sont une cible d’architecture, pas un service disponible.' },
+  { id: 'barcode', n: '10', name: 'Identification code-barres', type: 'À distinguer du banc', note: 'Le module d’identification est une piste produit. Il ne fait pas partie du banc d’essai de température.' }
+];
+---
+<section class="fridge-experience" aria-labelledby="fridge-title" data-fridge-scene>
+  <div class="fridge-stage-head">
+    <div><p class="eyebrow">ANATOMIE INTERACTIVE · ARCHITECTURE CONCEPTUELLE</p><h2 id="fridge-title">Explorez le système, pièce par pièce.</h2><p class="fridge-caption">Glisser pour tourner · molette ou pincement pour zoomer · sélectionner une pièce pour l’isoler.</p></div>
+    <div class="scene-actions"><button type="button" data-action="door" aria-pressed="false">Ouvrir la porte</button><button type="button" data-action="explode" aria-pressed="false">Vue éclatée</button><button type="button" data-action="reset">Réassembler</button></div>
+  </div>
+  <div class="fridge-workbench">
+    <div class="fridge-canvas-wrap"><canvas class="fridge-canvas" aria-label="Scène WebGL 3D interactive du Smart Fridge conceptuel" tabindex="0"></canvas><div class="scene-hud"><span><i></i> SCÈNE WEBGL · CONCEPT</span><span class="scene-hint">Souris / tactile · rotation 360°</span></div><div class="webgl-fallback" hidden>La scène WebGL n’est pas disponible sur ce navigateur. Les composants restent accessibles dans la liste ci-dessous.</div></div>
+    <aside class="part-inspector" aria-live="polite"><div class="inspector-top"><span class="eyebrow">FICHE COMPOSANT</span><span class="concept-badge">NON VALIDÉ</span></div><p class="part-number" data-inspector-number>00</p><h3 data-inspector-name>Architecture Smart Fridge</h3><span class="part-type" data-inspector-type>Choisir un repère 3D</span><p class="part-note" data-inspector-note>Cette scène illustre des pistes d’architecture. Elle ne représente pas un prototype industriel construit ou validé.</p><div class="inspector-separator"></div><p class="inspector-meta">STATUT DOCUMENTAIRE</p><strong class="inspector-status">Concept · validation à établir</strong><div class="part-list" role="list" aria-label="Liste des composants">{parts.map((part) => <button type="button" class="part-item" data-part={part.id} role="listitem"><span>{part.n}</span><b>{part.name}</b><small>↗</small></button>)}</div></aside>
+  </div>
+  <p class="scene-disclaimer">Important : le banc d’essai prévu est indépendant du réfrigérateur. La vue éclatée illustre des relations fonctionnelles, pas une intégration matérielle démontrée.</p>
+</section>
+<script>
+
+  type PartDefinition = { id: string; n: string; name: string; type: string; note: string };
+  type PartMesh = THREE.Group & { userData: { partId?: string; target?: THREE.Vector3; origin?: THREE.Vector3; isolated?: boolean } };
+  const definitions: PartDefinition[] = [
+    { id: 'platform', n: '01', name: 'Plateforme frigorifique', type: 'Plateforme existante', note: 'Le projet étudie l’ajout de modules connectés à un réfrigérateur existant. Le réfrigérateur lui-même n’est pas reconçu.' },
+    { id: 'door', n: '02', name: 'Porte & interface', type: 'Interface conceptuelle', note: 'Une interface utilisateur est envisagée. Aucun écran ou parcours applicatif n’est présenté comme réalisé.' },
+    { id: 'sensors', n: '03', name: 'Capteurs température & humidité', type: 'À étudier', note: 'Les capteurs d’ambiance sont des pistes à comparer pendant la faisabilité.' },
+    { id: 'esp', n: '04', name: 'Module ESP32', type: 'Banc d’essai prévu', note: 'Le microcontrôleur est envisagé pour le banc autonome; son intégration au réfrigérateur n’est pas validée.' },
+    { id: 'probe', n: '05', name: 'Sonde DS18B20', type: 'Banc d’essai prévu', note: 'Sonde numérique de température prévue pour éprouver la chaîne de mesure sur banc.' },
+    { id: 'load', n: '06', name: 'Capteur de charge · 4,7 kΩ', type: 'Banc d’essai prévu', note: 'Montage à éprouver pour estimer des quantités. Le seuil de fiabilité reste à démontrer.' },
+    { id: 'breadboard', n: '07', name: 'Breadboard & fils Dupont', type: 'Montage de laboratoire', note: 'Montage de preuve de concept indépendant, non intégré à un produit industriel.' },
+    { id: 'wifi', n: '08', name: 'Communication Wi‑Fi', type: 'Architecture à choisir', note: 'La transmission est représentée comme un flux conceptuel; protocole et sécurité restent à définir.' },
+    { id: 'cloud', n: '09', name: 'Application & services cloud', type: 'Services conceptuels', note: 'Les services et l’application sont une cible d’architecture, pas un service disponible.' },
+    { id: 'barcode', n: '10', name: 'Identification code-barres', type: 'À distinguer du banc', note: 'Le module d’identification est une piste produit. Il ne fait pas partie du banc d’essai de température.' }
+  ];
+  const experiences = document.querySelectorAll<HTMLElement>('[data-fridge-scene]');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const mount = async (host: HTMLElement) => {
+    const THREE = await import('three');
+    const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+    const canvas = host.querySelector<HTMLCanvasElement>('canvas');
+    const fallback = host.querySelector<HTMLElement>('.webgl-fallback');
+    if (!canvas || !('WebGLRenderingContext' in window)) { if (fallback) fallback.hidden = false; return; }
+    let renderer: THREE.WebGLRenderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' }); } catch { if (fallback) fallback.hidden = false; return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#081522');
+    scene.fog = new THREE.Fog('#081522', 6, 14);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
+    camera.position.set(3.7, 2.4, 5.2);
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.065; controls.minDistance = 3.2; controls.maxDistance = 9;
+    controls.target.set(0, 0.05, 0); controls.maxPolarAngle = Math.PI * 0.86; controls.minPolarAngle = Math.PI * 0.12;
+    const ambient = new THREE.HemisphereLight('#d8f8ff', '#17283a', 2.1); scene.add(ambient);
+    const key = new THREE.DirectionalLight('#e5fbff', 3.1); key.position.set(3, 5, 4); scene.add(key);
+    const cyan = new THREE.PointLight('#3ad9ec', 22, 8); cyan.position.set(-2, 1.8, 2); scene.add(cyan);
+    const green = new THREE.PointLight('#55d6a5', 13, 7); green.position.set(2, -0.5, 2); scene.add(green);
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(3.3, 64), new THREE.MeshBasicMaterial({ color: '#0c2030', transparent: true, opacity: 0.78 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -1.02; scene.add(floor);
+    const grid = new THREE.GridHelper(6, 24, '#256075', '#163247'); grid.position.y = -1.005; (grid.material as THREE.Material).transparent = true; (grid.material as THREE.Material).opacity = 0.3; scene.add(grid);
+
+    const assemblies = new Map<string, PartMesh>();
+    const makeMaterial = (color: string, metalness = 0.35, roughness = 0.3, emissive = '#000000') => new THREE.MeshStandardMaterial({ color, metalness, roughness, emissive, emissiveIntensity: 0.45 });
+    const mat = { shell: makeMaterial('#c9e2e8', 0.55, 0.24), inner: makeMaterial('#e6f4f4', 0.18, 0.4), dark: makeMaterial('#1b344a', 0.55, 0.25), cyan: makeMaterial('#37d6e5', 0.28, 0.22, '#0aaab7'), green: makeMaterial('#4fc59b', 0.32, 0.3), amber: makeMaterial('#edaa56', 0.35, 0.3, '#572807'), orange: makeMaterial('#e78654', 0.32, 0.3), glass: new THREE.MeshPhysicalMaterial({ color: '#7ec8dc', metalness: 0.18, roughness: 0.16, transparent: true, opacity: 0.48, transmission: 0.22 }) };
+    const group = (id: string, position: THREE.Vector3, exploded: THREE.Vector3) => { const g = new THREE.Group() as PartMesh; g.userData.partId = id; g.userData.origin = position.clone(); g.userData.target = exploded.clone(); g.position.copy(position); assemblies.set(id, g); scene.add(g); return g; };
+    const box = (g: THREE.Group, size: [number, number, number], pos: [number, number, number], material: THREE.Material, bevel = false) => { const geometry = new THREE.BoxGeometry(...size); if (bevel) geometry.computeVertexNormals(); const mesh = new THREE.Mesh(geometry, material); mesh.position.set(...pos); mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh); return mesh; };
+    const platform = group('platform', new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 0));
+    box(platform, [1.65, 2.15, 1.12], [0, 0, 0], mat.shell); box(platform, [1.43, 1.92, 0.94], [0, -0.02, 0.04], mat.inner);
+    for (const y of [-0.62, -0.06, 0.5]) { box(platform, [1.31, 0.035, 0.82], [0, y, 0.06], mat.glass); box(platform, [1.36, 0.026, 0.89], [0, y - 0.1, 0.06], mat.dark); }
+    box(platform, [0.09, 1.8, 0.08], [-0.67, 0, 0.53], mat.cyan); box(platform, [0.09, 1.8, 0.08], [0.67, 0, 0.53], mat.cyan);
+    const doorPivot = new THREE.Group(); doorPivot.position.set(-0.88, 0, 0.5); platform.add(doorPivot);
+    box(doorPivot, [1.72, 2.12, 0.16], [0.86, 0, 0], mat.dark);
+    box(doorPivot, [1.58, 1.96, 0.035], [0.86, 0, 0.095], new THREE.MeshPhysicalMaterial({ color: '#315b73', metalness: 0.52, roughness: 0.19, clearcoat: 0.8 }));
+    box(doorPivot, [0.19, 0.48, 0.045], [1.42, 0.05, 0.13], mat.cyan);
+    const display = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.23), new THREE.MeshBasicMaterial({ color: '#8ff7f2' })); display.position.set(0.9, 0.56, 0.122); doorPivot.add(display);
+    const doorAssembly = group('door', new THREE.Vector3(0, 0, 0), new THREE.Vector3(-1.5, 0.05, 0.45)); doorAssembly.add(doorPivot);
+    const sensor = group('sensors', new THREE.Vector3(0, 0, 0), new THREE.Vector3(-1.4, 0.95, 0.15));
+    for (const [x, color] of [[-0.42, '#edaa56'], [0.42, '#67ddbc']] as [number, string][]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14), makeMaterial(color, 0.4, 0.2, color)); m.position.set(x, 0.82, 0.18); sensor.add(m); }
+    const esp = group('esp', new THREE.Vector3(0, 0, 0), new THREE.Vector3(1.48, 0.7, 0.35)); box(esp, [0.47, 0.29, 0.09], [0.78, 0.48, 0.1], mat.green); box(esp, [0.16, 0.17, 0.06], [0.62, 0.48, 0.17], mat.dark);
+    const probe = group('probe', new THREE.Vector3(0, 0, 0), new THREE.Vector3(-1.48, 0.2, 0.45)); const probeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.52, 16), mat.amber); probeMesh.position.set(-0.68, 0.38, 0.14); probe.add(probeMesh);
+    const load = group('load', new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, -1.05, 0.65)); box(load, [1.08, 0.08, 0.52], [0, -0.84, 0.18], mat.orange); box(load, [0.28, 0.12, 0.2], [0, -0.72, 0.18], mat.dark);
+    const bread = group('breadboard', new THREE.Vector3(0, 0, 0), new THREE.Vector3(1.42, -0.45, 0.55)); box(bread, [0.56, 0.12, 0.38], [0.18, 0.22, 0.25], mat.green);
+    for (let i = 0; i < 7; i++) { const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.025, 8), mat.amber); pin.rotation.x = Math.PI / 2; pin.position.set(-0.04 + i * 0.07, 0.29, 0.25); bread.add(pin); }
+    const wifi = group('wifi', new THREE.Vector3(0, 0, 0), new THREE.Vector3(1.5, 0.2, 0.7)); const antenna = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.018, 6, 24, Math.PI), mat.cyan); antenna.position.set(0.86, 0.24, 0.22); antenna.rotation.z = Math.PI / 2; wifi.add(antenna); box(wifi, [0.22, 0.17, 0.1], [0.86, 0.11, 0.2], mat.dark);
+    const cloud = group('cloud', new THREE.Vector3(0, 0, 0), new THREE.Vector3(1.78, 1.0, 0.15));
+    for (const [x, y, radius] of [[1.48, 0.57, 0.18], [1.68, 0.65, 0.24], [1.91, 0.57, 0.17]] as [number, number, number][]) { const puff = new THREE.Mesh(new THREE.SphereGeometry(radius, 18, 12), mat.cyan); puff.position.set(x, y, 0.12); cloud.add(puff); }
+    const barcode = group('barcode', new THREE.Vector3(0, 0, 0), new THREE.Vector3(-1.7, -0.65, 0.55)); box(barcode, [0.2, 0.18, 0.09], [-0.83, -0.05, 0.2], mat.orange); for (let i = 0; i < 4; i++) box(barcode, [0.014, 0.07, 0.01], [-0.89 + i * 0.04, -0.05, 0.25], mat.inner);
+
+    const pickTargets: THREE.Object3D[] = []; for (const [id, g] of assemblies) { g.traverse((child) => { if (child instanceof THREE.Mesh) { child.userData.partId = id; child.material = Array.isArray(child.material) ? child.material.map((material) => material.clone()) : child.material.clone(); pickTargets.push(child); } }); }
+    const raycaster = new THREE.Raycaster(); const pointer = new THREE.Vector2(); let selected = ''; let open = 0; let targetOpen = 0; let exploded = 0; let targetExploded = 0; let animating = true; let frame = 0;
+    const select = (id: string) => {
+      selected = id;
+      for (const [partId, assembly] of assemblies) { assembly.userData.isolated = Boolean(id && partId === id); assembly.traverse((child) => { if (child instanceof THREE.Mesh) { const materials = Array.isArray(child.material) ? child.material : [child.material]; for (const material of materials) { material.transparent = Boolean(id && partId !== id); material.opacity = id && partId !== id ? 0.12 : 1; if (material instanceof THREE.MeshStandardMaterial) material.emissiveIntensity = id && partId === id ? 1.15 : 0.42; } } }); }
+      const def = definitions.find((item) => item.id === id);
+      if (def) { host.querySelector<HTMLElement>('[data-inspector-number]')!.textContent = def.n; host.querySelector<HTMLElement>('[data-inspector-name]')!.textContent = def.name; host.querySelector<HTMLElement>('[data-inspector-type]')!.textContent = def.type; host.querySelector<HTMLElement>('[data-inspector-note]')!.textContent = def.note; }
+      else { host.querySelector<HTMLElement>('[data-inspector-number]')!.textContent = '00'; host.querySelector<HTMLElement>('[data-inspector-name]')!.textContent = 'Architecture Smart Fridge'; host.querySelector<HTMLElement>('[data-inspector-type]')!.textContent = 'Choisir un repère 3D'; host.querySelector<HTMLElement>('[data-inspector-note]')!.textContent = 'Cette scène illustre des pistes d’architecture. Elle ne représente pas un prototype industriel construit ou validé.'; }
+      host.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((el) => { el.classList.toggle('is-selected', el.dataset.part === id); el.setAttribute('aria-pressed', String(el.dataset.part === id)); });
+      animating = true;
+    };
+    const onCanvasClick = (event: MouseEvent) => { const rect = canvas.getBoundingClientRect(); pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1); raycaster.setFromCamera(pointer, camera); const hit = raycaster.intersectObjects(pickTargets, false)[0]; if (hit) select(String(hit.object.userData.partId)); };
+    canvas.addEventListener('click', onCanvasClick);
+    canvas.addEventListener('keydown', (event) => { if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-', '='].includes(event.key)) return; event.preventDefault(); const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); if (event.key === 'ArrowLeft') spherical.theta -= 0.12; if (event.key === 'ArrowRight') spherical.theta += 0.12; if (event.key === 'ArrowUp') spherical.phi = Math.max(0.18, spherical.phi - 0.1); if (event.key === 'ArrowDown') spherical.phi = Math.min(Math.PI - 0.18, spherical.phi + 0.1); if (event.key === '+' || event.key === '=') spherical.radius = Math.max(controls.minDistance, spherical.radius - 0.25); if (event.key === '-') spherical.radius = Math.min(controls.maxDistance, spherical.radius + 0.25); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(spherical)); controls.update(); animating = true; if (!frame) frame = requestAnimationFrame(render); });
+    host.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((button) => button.addEventListener('click', () => select(button.dataset.part ?? '')));
+    host.querySelector<HTMLButtonElement>('[data-action="door"]')?.addEventListener('click', (event) => { targetOpen = targetOpen ? 0 : 1; (event.currentTarget as HTMLButtonElement).setAttribute('aria-pressed', String(Boolean(targetOpen))); animating = true; });
+    host.querySelector<HTMLButtonElement>('[data-action="explode"]')?.addEventListener('click', (event) => { targetExploded = targetExploded ? 0 : 1; (event.currentTarget as HTMLButtonElement).setAttribute('aria-pressed', String(Boolean(targetExploded))); animating = true; });
+    host.querySelector<HTMLButtonElement>('[data-action="reset"]')?.addEventListener('click', () => { targetOpen = 0; targetExploded = 0; controls.reset(); select(''); host.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => button.setAttribute('aria-pressed', 'false')); animating = true; });
+    const resize = () => { const rect = canvas.getBoundingClientRect(); if (!rect.width || !rect.height) return; renderer.setSize(rect.width, rect.height, false); camera.aspect = rect.width / rect.height; camera.updateProjectionMatrix(); animating = true; };
+    const observer = new ResizeObserver(resize); observer.observe(canvas); resize();
+    const render = () => { if (!animating) return; frame = requestAnimationFrame(render); controls.update(); const speed = reduceMotion ? 1 : 0.12; exploded += (targetExploded - exploded) * speed; open += (targetOpen - open) * speed;
+      for (const [id, assembly] of assemblies) { const origin = assembly.userData.origin!; const target = assembly.userData.target!; const factor = selected ? (id === selected ? 1 : 0.08) : 1; const amount = exploded * factor; assembly.position.set(origin.x + (target.x - origin.x) * amount, origin.y + (target.y - origin.y) * amount, origin.z + (target.z - origin.z) * amount); }
+      doorPivot.rotation.y = -open * 1.48; for (const [id, assembly] of assemblies) assembly.traverse((child) => { if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) child.material.emissiveIntensity = assembly.userData.isolated ? 0.9 : 0.45; });
+      renderer.render(scene, camera); const moving = Math.abs(targetExploded - exploded) >= 0.006 || Math.abs(targetOpen - open) >= 0.006; if (!moving) { animating = false; cancelAnimationFrame(frame); frame = 0; }
+    };
+    controls.addEventListener('change', () => { animating = true; if (!frame) frame = requestAnimationFrame(render); });
+    const startRender = () => { if (!animating) return; if (frame) cancelAnimationFrame(frame); frame = requestAnimationFrame(render); };
+    host.querySelectorAll('[data-action], [data-part]').forEach((element) => element.addEventListener('click', startRender));
+    const visibility = new IntersectionObserver((entries) => { const visible = entries.some((entry) => entry.isIntersecting); if (visible) { animating = true; startRender(); } else { animating = false; cancelAnimationFrame(frame); frame = 0; } }, { rootMargin: '120px' }); visibility.observe(host);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { animating = false; cancelAnimationFrame(frame); frame = 0; } else { animating = true; startRender(); } });
+  };
+  for (const host of experiences) {
+    if (!('WebGLRenderingContext' in window)) { const fallback = host.querySelector<HTMLElement>('.webgl-fallback'); if (fallback) fallback.hidden = false; continue; }
+    const loadOnView = new IntersectionObserver((entries, observer) => { if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); mount(host); } }, { rootMargin: '180px' });
+    loadOnView.observe(host);
+  }
+</script>

@@ -3,23 +3,23 @@
     "sources": [
       {
         "path": "02-plan-de-management/liste-des-ressources.md",
-        "version": "2.2",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "8b230e21173752f05a98449c679b9556123e99955b920f336ce39bb87224540b",
+        "version": "2.3",
+        "commit": "49fc57dd365ad4ad4e12fe477541b5d9532747de",
+        "sha256": "8f69ffa00d19daf135ebfa7a6898af60323464ab63c4b35a6d80719022bdd64a",
         "note": ""
       },
       {
         "path": "02-plan-de-management/profils-et-competences.md",
-        "version": "1.2",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "f0ef03cdebf23e84f03a8a6cd9afdc7a30787862f865d05898fbd293edb26ecb",
+        "version": "1.4",
+        "commit": "531419206ff3eb594441fb079d8691fec056738e",
+        "sha256": "6ee505cc6a6ce1c539e38754b740b1413ef1569ce832fe822022877ee5cdc9ec",
         "note": ""
       },
       {
         "path": "02-plan-de-management/gantt.xlsx",
-        "version": "V2.22",
-        "commit": "d3b58b96b786b8f768300b312ddc7cf69764e25e",
-        "sha256": "1c2428bc37b8f60798acdd4f6696082656ffa59e7ed1e8815cacd93e4b842d38",
+        "version": "V2.23",
+        "commit": "bd66bc23c41608fbaf789a5f71db9eab285f11c0",
+        "sha256": "6aed6d71873c4c0c64229181ffab4a06fd01c3cba89588fd987c1f0efee80664",
         "note": "Source officielle du planning; données de cellule et formules extraites, classeur non modifié."
       }
     ]
