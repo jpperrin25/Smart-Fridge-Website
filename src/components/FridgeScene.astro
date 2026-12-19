@@ -14,12 +14,12 @@ const parts = [
 ---
 <section class="fridge-experience" aria-labelledby="fridge-title" data-fridge-scene>
   <div class="fridge-stage-head">
-    <div><p class="eyebrow">ANATOMIE INTERACTIVE · ARCHITECTURE CONCEPTUELLE</p><h2 id="fridge-title">Explorez le système, pièce par pièce.</h2><p class="fridge-caption">Glisser pour tourner · molette ou pincement pour zoomer · sélectionner une pièce pour l’isoler.</p></div>
+    <div><p class="eyebrow">ANATOMIE INTERACTIVE · ARCHITECTURE CONCEPTUELLE</p><h2 id="fridge-title">Explorez le système, pièce par pièce.</h2><p class="fridge-caption">Glisser pour tourner · molette ou pincement pour zoomer · sélectionner une pièce pour la surligner. La sélection ne déplace pas les composants.</p></div>
     <div class="scene-actions"><button type="button" data-action="door" aria-pressed="false">Ouvrir la porte</button><button type="button" data-action="explode" aria-pressed="false">Vue éclatée</button><button type="button" data-action="reset">Réassembler</button></div>
   </div>
   <div class="fridge-workbench">
       <div class="fridge-canvas-wrap"><canvas class="fridge-canvas" aria-label="Scène WebGL 3D interactive du Smart Fridge conceptuel. Les repères numérotés correspondent à la liste des composants." tabindex="0"></canvas><div class="scene-hud"><span><i></i> SCÈNE WEBGL · CONCEPT</span><span class="scene-hint">Souris / tactile · rotation 360°</span></div><div class="scene-guide">Ouvrez la porte ou lancez la vue éclatée, puis sélectionnez un repère numéroté.</div><div class="webgl-fallback" hidden>La scène WebGL n’est pas disponible sur ce navigateur. Les composants restent accessibles dans la liste ci-dessous.</div></div>
-    <aside class="part-inspector" aria-live="polite"><div class="inspector-top"><span class="eyebrow">FICHE COMPOSANT</span><span class="concept-badge">NON VALIDÉ</span></div><p class="part-number" data-inspector-number>00</p><h3 data-inspector-name>Architecture Smart Fridge</h3><span class="part-type" data-inspector-type>Choisir un repère 3D</span><p class="part-note" data-inspector-note>Cette scène illustre des pistes d’architecture. Elle ne représente pas un prototype industriel construit ou validé.</p><div class="inspector-separator"></div><p class="inspector-meta">STATUT DOCUMENTAIRE</p><strong class="inspector-status">Concept · validation à établir</strong><div class="part-list" role="list" aria-label="Liste des composants">{parts.map((part) => <button type="button" class="part-item" data-part={part.id} role="listitem"><span>{part.n}</span><b>{part.name}</b><small>↗</small></button>)}</div></aside>
+    <aside class="part-inspector" aria-live="polite"><div class="inspector-top"><span class="eyebrow">FICHE COMPOSANT</span><span class="concept-badge">NON VALIDÉ</span></div><p class="part-number" data-inspector-number>00</p><h3 data-inspector-name>Architecture Smart Fridge</h3><span class="part-type" data-inspector-type>Choisir un repère 3D</span><p class="part-note" data-inspector-note>Cette scène illustre des pistes d’architecture. Elle ne représente pas un prototype industriel construit ou validé.</p><div class="inspector-separator"></div><p class="inspector-meta">STATUT DOCUMENTAIRE</p><strong class="inspector-status">Concept · validation à établir</strong><div class="part-list" role="list" aria-label="Liste des composants">{parts.map((part) => <button type="button" class="part-item" data-part={part.id} role="listitem" aria-pressed="false"><span>{part.n}</span><b>{part.name}</b><small>↗</small></button>)}</div></aside>
   </div>
   <p class="scene-disclaimer">Important : le banc d’essai prévu est indépendant du réfrigérateur. La vue éclatée illustre des relations fonctionnelles, pas une intégration matérielle démontrée.</p>
 </section>
@@ -129,22 +129,41 @@ const parts = [
     };
     const pickTargets: THREE.Object3D[] = []; const markers: THREE.Sprite[] = [];
     for (const [id, g] of assemblies) {
-      g.traverse((child) => { if (child instanceof THREE.Mesh) { child.userData.partId = id; child.material = Array.isArray(child.material) ? child.material.map((material) => material.clone()) : child.material.clone(); pickTargets.push(child); } });
+      g.traverse((child) => {
+        if (!(child instanceof THREE.Mesh)) return;
+        child.userData.partId = id;
+        child.material = Array.isArray(child.material) ? child.material.map((material) => material.clone()) : child.material.clone();
+        const outline = new THREE.LineSegments(new THREE.EdgesGeometry(child.geometry), new THREE.LineBasicMaterial({ color: '#75fff2', transparent: true, opacity: 0.98, depthTest: false }));
+        outline.name = 'selection-outline'; outline.visible = false; outline.renderOrder = 30; child.add(outline);
+        if (id !== 'platform') pickTargets.push(child);
+      });
       const marker = makePartMarker(id, definitions.find((item) => item.id === id)?.n ?? '');
       if (marker) { g.add(marker); markers.push(marker); pickTargets.push(marker); }
     }
     const raycaster = new THREE.Raycaster(); const pointer = new THREE.Vector2(); let selected = ''; let open = 0; let targetOpen = 0; let exploded = 0; let targetExploded = 0; let targetCameraRadius = camera.position.distanceTo(controls.target); let animating = true; let frame = 0;
     const select = (id: string) => {
-      selected = id; if (id) { targetExploded = 1; targetCameraRadius = 9.1; host.querySelector<HTMLButtonElement>('[data-action="explode"]')?.setAttribute('aria-pressed', 'true'); }
-      for (const [partId, assembly] of assemblies) { assembly.userData.isolated = Boolean(id && partId === id); assembly.traverse((child) => { if (child instanceof THREE.Mesh) { const materials = Array.isArray(child.material) ? child.material : [child.material]; for (const material of materials) { material.transparent = Boolean(id && partId !== id); material.opacity = id && partId !== id ? 0.12 : 1; if (material instanceof THREE.MeshStandardMaterial) material.emissiveIntensity = id && partId === id ? 1.15 : 0.42; } } }); }
-      markers.forEach((marker) => { const markerMaterial = marker.material as THREE.SpriteMaterial; markerMaterial.opacity = id && marker.userData.partId !== id ? 0.46 : 1; });
+      selected = id;
+      for (const [partId, assembly] of assemblies) {
+        assembly.userData.isolated = Boolean(id && partId === id);
+        assembly.traverse((child) => {
+          if (child instanceof THREE.LineSegments && child.name === 'selection-outline') child.visible = Boolean(id && partId === id);
+          if (child instanceof THREE.Mesh && child.name !== 'selection-outline') {
+            const materials = Array.isArray(child.material) ? child.material : [child.material];
+            for (const material of materials) if (material instanceof THREE.MeshStandardMaterial) {
+              material.emissive.set(id && partId === id ? '#39dfe6' : '#000000');
+              material.emissiveIntensity = id && partId === id ? 0.82 : 0.12;
+            }
+          }
+        });
+      }
+      markers.forEach((marker) => { const markerMaterial = marker.material as THREE.SpriteMaterial; markerMaterial.opacity = id && marker.userData.partId !== id ? 0.72 : 1; });
       const def = definitions.find((item) => item.id === id);
       if (def) { host.querySelector<HTMLElement>('[data-inspector-number]')!.textContent = def.n; host.querySelector<HTMLElement>('[data-inspector-name]')!.textContent = def.name; host.querySelector<HTMLElement>('[data-inspector-type]')!.textContent = def.type; host.querySelector<HTMLElement>('[data-inspector-note]')!.textContent = def.note; }
       else { host.querySelector<HTMLElement>('[data-inspector-number]')!.textContent = '00'; host.querySelector<HTMLElement>('[data-inspector-name]')!.textContent = 'Architecture Smart Fridge'; host.querySelector<HTMLElement>('[data-inspector-type]')!.textContent = 'Choisir un repère 3D'; host.querySelector<HTMLElement>('[data-inspector-note]')!.textContent = 'Cette scène illustre des pistes d’architecture. Elle ne représente pas un prototype industriel construit ou validé.'; }
       host.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((el) => { el.classList.toggle('is-selected', el.dataset.part === id); el.setAttribute('aria-pressed', String(el.dataset.part === id)); });
       animating = true;
     };
-    const onCanvasClick = (event: MouseEvent) => { const rect = canvas.getBoundingClientRect(); pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1); raycaster.setFromCamera(pointer, camera); const hit = raycaster.intersectObjects(pickTargets, false)[0]; if (hit) select(String(hit.object.userData.partId)); };
+    const onCanvasClick = (event: MouseEvent) => { const rect = canvas.getBoundingClientRect(); pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1); raycaster.setFromCamera(pointer, camera); const hit = raycaster.intersectObjects(pickTargets, false).find((candidate) => candidate.object.userData.partId); if (hit) select(String(hit.object.userData.partId)); };
     canvas.addEventListener('click', onCanvasClick);
     canvas.addEventListener('keydown', (event) => { if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-', '='].includes(event.key)) return; event.preventDefault(); const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); if (event.key === 'ArrowLeft') spherical.theta -= 0.12; if (event.key === 'ArrowRight') spherical.theta += 0.12; if (event.key === 'ArrowUp') spherical.phi = Math.max(0.18, spherical.phi - 0.1); if (event.key === 'ArrowDown') spherical.phi = Math.min(Math.PI - 0.18, spherical.phi + 0.1); if (event.key === '+' || event.key === '=') spherical.radius = Math.max(controls.minDistance, spherical.radius - 0.25); if (event.key === '-') spherical.radius = Math.min(controls.maxDistance, spherical.radius + 0.25); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(spherical)); controls.update(); animating = true; if (!frame) frame = requestAnimationFrame(render); });
     host.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((button) => button.addEventListener('click', () => select(button.dataset.part ?? '')));
@@ -157,7 +176,7 @@ const parts = [
       for (const [id, assembly] of assemblies) { const origin = assembly.userData.origin!; const target = assembly.userData.target!; const amount = exploded; assembly.position.set(origin.x + (target.x - origin.x) * amount, origin.y + (target.y - origin.y) * amount, origin.z + (target.z - origin.z) * amount); }
       markers.forEach((marker) => { marker.visible = exploded > 0.12 || Boolean(selected); });
       const view = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); const radiusDelta = targetCameraRadius - view.radius; if (Math.abs(radiusDelta) > 0.01) { view.radius += radiusDelta * 0.1; camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(view)); }
-      doorPivot.rotation.y = -open * 1.48; for (const [id, assembly] of assemblies) assembly.traverse((child) => { if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) child.material.emissiveIntensity = assembly.userData.isolated ? 0.9 : 0.45; });
+      doorPivot.rotation.y = -open * 1.48;
       renderer.render(scene, camera); const moving = Math.abs(targetExploded - exploded) >= 0.006 || Math.abs(targetOpen - open) >= 0.006 || Math.abs(targetCameraRadius - camera.position.distanceTo(controls.target)) >= 0.015; if (!moving) { animating = false; cancelAnimationFrame(frame); frame = 0; }
     };
     controls.addEventListener('change', () => { animating = true; if (!frame) frame = requestAnimationFrame(render); });
