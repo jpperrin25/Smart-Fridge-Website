@@ -39,6 +39,25 @@ const parts = [
     { id: 'cloud', n: '09', name: 'Application & services cloud', type: 'Services conceptuels', note: 'Les services et l’application sont une cible d’architecture, pas un service disponible.' },
     { id: 'barcode', n: '10', name: 'Identification code-barres', type: 'À distinguer du banc', note: 'Le module d’identification est une piste produit. Il ne fait pas partie du banc d’essai de température.' }
   ];
+  const showFallback = (host: HTMLElement) => {
+    const fallback = host.querySelector<HTMLElement>('.webgl-fallback');
+    if (fallback) { fallback.textContent = 'La scène 3D nécessite WebGL sur cet appareil. Sélectionnez une pièce dans la liste pour consulter sa fiche.'; fallback.hidden = false; }
+    const selectFallback = (id: string) => {
+      const def = definitions.find((item) => item.id === id);
+      if (!def) return;
+      host.querySelector<HTMLElement>('[data-inspector-number]')!.textContent = def.n;
+      host.querySelector<HTMLElement>('[data-inspector-name]')!.textContent = def.name;
+      host.querySelector<HTMLElement>('[data-inspector-type]')!.textContent = def.type;
+      host.querySelector<HTMLElement>('[data-inspector-note]')!.textContent = def.note;
+      host.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((button) => {
+        const selected = button.dataset.part === id;
+        button.classList.toggle('is-selected', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+    };
+    host.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((button) => button.addEventListener('click', () => selectFallback(button.dataset.part ?? '')));
+    host.querySelectorAll<HTMLButtonElement>('[data-action="door"], [data-action="explode"]').forEach((button) => { button.disabled = true; button.setAttribute('aria-disabled', 'true'); });
+  };
   const experiences = document.querySelectorAll<HTMLElement>('[data-fridge-scene]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -46,9 +65,8 @@ const parts = [
     const THREE = await import('three');
     const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
     const canvas = host.querySelector<HTMLCanvasElement>('canvas');
-    const fallback = host.querySelector<HTMLElement>('.webgl-fallback');
-    if (!canvas || !('WebGLRenderingContext' in window)) { if (fallback) fallback.hidden = false; return; }
-    let renderer: THREE.WebGLRenderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' }); } catch { if (fallback) fallback.hidden = false; return; }
+    if (!canvas || !('WebGLRenderingContext' in window)) { showFallback(host); return; }
+    let renderer: THREE.WebGLRenderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' }); } catch { showFallback(host); return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -127,7 +145,7 @@ const parts = [
     document.addEventListener('visibilitychange', () => { if (document.hidden) { animating = false; cancelAnimationFrame(frame); frame = 0; } else { animating = true; startRender(); } });
   };
   for (const host of experiences) {
-    if (!('WebGLRenderingContext' in window)) { const fallback = host.querySelector<HTMLElement>('.webgl-fallback'); if (fallback) fallback.hidden = false; continue; }
+    if (!('WebGLRenderingContext' in window)) { showFallback(host); continue; }
     const loadOnView = new IntersectionObserver((entries, observer) => { if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); mount(host); } }, { rootMargin: '180px' });
     loadOnView.observe(host);
   }
