@@ -5,7 +5,7 @@
       "version": "2.1",
       "commit": "59bff6f6aad44a4dbfcc39c1332d8f8f24c79ddc",
       "sha256": "2e82e904594050c217702cd9701d5dd58866ad811f0f0fd1b662608a61f4b097",
-      "note": "Sept risques du registre resserré V2.0; pilotes R3/R4 alignés sur la mise à jour V2.1."
+      "note": "Sept risques du registre V2.0 présenté à la soutenance."
     },
     "register_version": "2.1",
     "count": 7
@@ -63,7 +63,7 @@
         "prevention": "Chiffrer le coût unitaire sur des offres fournisseurs (tâche 4.2), puis vérifier à D3 que la marge prévue à D2 tient avec les coûts confirmés.",
         "response": "Simplifier la nomenclature, par exemple avec un concept sans écran, ou réexaminer le prix dans la fourchette intermédiaire.",
         "control": "Offres datées, coût unitaire et marge comparés au seuil de D2.",
-        "treatment_source": "Registre officiel des risques V2.1, section 3"
+        "treatment_source": "Registre des risques V2.0, section 3"
       }
     },
     {
@@ -81,7 +81,7 @@
         "prevention": "Qualifier au moins deux fournisseurs par composant critique, vérifier les délais réels et réserver le stock prototype après validation de la nomenclature. La commande de série est planifiée avant validation des prototypes.",
         "response": "Substituer un composant équivalent déjà qualifié ou décaler le jalon de commercialisation après accord du sponsor.",
         "control": "Délais confirmés, fournisseurs alternatifs qualifiés et nomenclature approuvée.",
-        "treatment_source": "Registre officiel des risques V2.1, section 3"
+        "treatment_source": "Registre des risques V2.0, section 3"
       }
     },
     {
@@ -99,7 +99,7 @@
         "prevention": "Mesurer le taux d’identification sur 50 produits; le seuil prévu pour D3 est de 90 %, avec une correction manuelle prévue dans l’application.",
         "response": "Limiter la première version au scan de code-barres confirmé par l’utilisateur et reporter la lecture des dates.",
         "control": "Résultats d’essai sur 50 produits, taux d’identification, seuil D3 et cas de correction manuelle documentés.",
-        "treatment_source": "Registre officiel des risques V2.1, section 3"
+        "treatment_source": "Registre des risques V2.0, section 3"
       }
     },
     {
@@ -135,7 +135,7 @@
         "prevention": "Lancer les recrutements dès D4 et prévoir des prestataires en solution de repli.",
         "response": "Démarrer avec des prestataires et prioriser backend et application lorsque les dépendances le permettent.",
         "control": "Recrutements, disponibilités et solution de repli documentés avant les phases conditionnelles.",
-        "treatment_source": "Registre officiel des risques V2.1, section 3"
+        "treatment_source": "Registre des risques V2.0, section 3"
       }
     }
   ],
