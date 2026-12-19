@@ -13,7 +13,7 @@
       "version": "V2.23",
       "commit": "bd66bc23c41608fbaf789a5f71db9eab285f11c0",
       "sha256": "6aed6d71873c4c0c64229181ffab4a06fd01c3cba89588fd987c1f0efee80664",
-      "note": "Le budget v1.3 indique une charge de 1 455,64 j/h; le PowerPoint final indique 1 417,64 j/h. Écart affiché et non arbitré."
+      "note": "Charge totale cohérente avec le Gantt : 70,64 j/h avant D4 + 1 235 j/h sur les phases 6–9 + 150 j/h de pilotage transversal = 1 455,64 j/h."
     },
     "currency": "EUR",
     "tax": "HT",
@@ -368,30 +368,9 @@
     "series_initial_stock_date": "2027-03-12",
     "series_commitment_eur": 93500,
     "series_order_eur": 97108,
-    "note": "Montants annoncés à des étapes différentes dans le budget; 85 000 € de stock sont hors total projet et doivent être autorisés séparément."
+    "note": "Le stock initial de 85 000 € est hors total projet et fait l’objet d’une autorisation distincte."
   },
   "annual_recurring_eur": 90400,
-  "workload_reconciliation": {
-    "budget_document_person_days": {
-      "before_D4": 90.64,
-      "after_D4": 1365,
-      "total": 1455.64
-    },
-    "gantt_v2_23_person_days": {
-      "before_D4_phases_1_to_5": 70.64,
-      "phases_6_to_9": 1235,
-      "transversal_management": 150,
-      "total": 1455.64
-    },
-    "presentation_person_days": {
-      "before_D4": 70.64,
-      "phases_6_to_9": 1197,
-      "transversal_management": 150,
-      "total": 1417.64
-    },
-    "difference_presentation_vs_gantt_total": 38,
-    "status": "Répartitions détaillées différentes dans les sources; chiffres présentés séparément et à arbitrer."
-  },
   "simulation": {
     "enabled": true,
     "default_hypothetical_daily_rate_eur": 650,

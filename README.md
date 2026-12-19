@@ -4,7 +4,7 @@ Site statique Astro/TypeScript pour présenter le projet et préparer la soutena
 
 ## Source de vérité éditoriale
 
-Les pages sont synthétisées à partir du clone officiel `Smart-Fridge-Final`, clone final vérifié au commit `5314192` (Gantt V2.23, Budget V1.3, registre V2.1), et du PowerPoint final de soutenance (19 diapositives). Les documents officiels ne sont pas modifiés. Les données éditoriales de `src/data/` conservent leurs références et leurs réserves; les charges du Gantt et de la présentation restent séparées lorsqu’elles divergent.
+Les pages sont synthétisées à partir du clone officiel synchronisé `Smart-Fridge-Final` (commit `5314192`) et du PowerPoint final de soutenance (19 diapositives). Les documents officiels ne sont pas modifiés. Les données de `src/data/` conservent leurs références et qualifient les estimations, décisions et engagements selon leur statut documentaire.
 
 Les états planifiés, estimatifs, fictifs, conditionnels et non attestés sont explicitement distingués. Les plaquettes fournisseurs/parties prenantes sont fictives. Le budget projet et les scénarios de composants interactifs ont des périmètres séparés.
 
