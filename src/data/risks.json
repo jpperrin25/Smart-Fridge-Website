@@ -139,5 +139,6 @@
       }
     }
   ],
-  "caveat": "Les 7 risques et scores du registre resserré V2.0 sont conservés; la version officielle V2.1 renomme les pilotes R3 et R4 en acheteur supply chain. Aucun risque n’est déclaré clos ou maîtrisé sans preuve."
+  "caveat": "Les sept risques, leurs scores et leurs réponses prévues sont repris du registre officiel. Les pilotes sont des rôles fonctionnels prévus; aucun risque n’est déclaré clos ou maîtrisé sans preuve.",
+  "register_version": "2.0"
 }
